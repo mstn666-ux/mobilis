@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMART QUEUE DZ | La fin de la salle d'attente</title>
+  <meta
+    name="description"
+    content="SMART QUEUE DZ aide les cliniques a remplacer les salles d'attente surchargees et les appels repetitifs par une file digitale simple, un suivi en temps reel et un accueil plus serein."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4fbfd;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-strong: #ffffff;
+      --surface-tint: #ecf9fb;
+      --ink: #15323d;
+      --muted: #5f7b86;
+      --line: rgba(21, 50, 61, 0.1);
+      --teal: #1aa7a1;
+      --teal-deep: #127d7a;
+      --blue: #2f7de1;
+      --blue-soft: #dff0ff;
+      --mint: #dff8f3;
+      --sand: #fff5e7;
+      --shadow: 0 24px 60px rgba(27, 86, 108, 0.12);
+      --shadow-soft: 0 14px 28px rgba(29, 74, 92, 0.08);
+      --radius-shell: 38px;
+      --radius-panel: 32px;
+      --radius-card: 28px;
+      --radius-chip: 20px;
+      --radius-pill: 999px;
+      --section-pad: 42px;
+      --card-pad: 28px;
+      --container: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(43, 171, 181, 0.12), transparent 24%),
+        radial-gradient(circle at 85% 12%, rgba(47, 125, 225, 0.08), transparent 18%),
+        linear-gradient(180deg, #f9fcfd 0%, #eef6f9 100%);
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(30px);
+      z-index: -1;
+    }
+
+    body::before {
+      width: 280px;
+      height: 280px;
+      top: 6%;
+      left: -70px;
+      background: rgba(64, 183, 188, 0.08);
+    }
+
+    body::after {
+      width: 320px;
+      height: 320px;
+      right: -90px;
+      bottom: 8%;
+      background: rgba(52, 125, 225, 0.06);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(var(--container), calc(100% - 32px));
+      margin: 22px auto;
+      border-radius: var(--radius-shell);
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 28px 80px rgba(68, 119, 150, 0.12);
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 26px 34px;
+      background: rgba(255, 252, 248, 0.82);
+      border-bottom: 1px solid rgba(21, 50, 61, 0.06);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(1.8rem, 2.2vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      width: 76px;
+      height: 76px;
+      border-radius: var(--radius-chip);
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #1dc3bb, #137c79);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(21, 50, 61, 0.08);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .lang-switch button {
+      width: 56px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-pill);
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .lang-switch .active {
+      background: #16312d;
+      color: #fff;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 0 28px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 1rem;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, border-color 180ms ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, #18352f, #23463d);
+      color: #fff;
+      box-shadow: 0 16px 26px rgba(24, 53, 47, 0.16);
+    }
+
+    .button-secondary {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      border: 1px solid rgba(21, 50, 61, 0.12);
+      box-shadow: var(--shadow-soft);
+    }
+
+    main {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-wrap {
+      position: relative;
+      padding: var(--section-pad) 34px 34px;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(61, 173, 188, 0.12), transparent 24%),
+        radial-gradient(circle at 82% 18%, rgba(255, 202, 124, 0.16), transparent 24%),
+        linear-gradient(180deg, rgba(255, 250, 244, 0.94), rgba(246, 252, 253, 0.94));
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(440px, 0.95fr);
+      gap: 42px;
+      align-items: stretch;
+    }
+
+    .hero-panel,
+    .dashboard-card,
+    .section-card,
+    .proof-card,
+    .feature-card,
+    .step-card,
+    .story-card,
+    .testimonial-card,
+    .cta-band {
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: var(--radius-panel);
+      padding: clamp(30px, 4vw, 54px);
+      animation: rise 800ms ease both;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, #ddf8f4, #d1f2ef);
+      color: #0e7d7f;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid rgba(26, 167, 161, 0.16);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 6px rgba(26, 167, 161, 0.12);
+    }
+
+    h1,
+    h2,
+    h3,
+    .metric-value,
+    .stat-value {
+      font-family: "Outfit", sans-serif;
+      letter-spacing: -0.04em;
+      margin: 0;
+    }
+
+    h1 {
+      margin-top: 26px;
+      font-size: clamp(3.2rem, 7vw, 6rem);
+      line-height: 0.93;
+      max-width: 10ch;
+    }
+
+    .hero-panel h1 span {
+      color: var(--teal-deep);
+    }
+
+    .hero-copy {
+      margin: 24px 0 0;
+      max-width: 58ch;
+      font-size: 1.18rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .hero-actions,
+    .metric-row,
+    .proof-strip,
+    .stats-row,
+    .testimonial-grid,
+    .section-grid,
+    .steps-grid,
+    .story-grid,
+    .footer-row {
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero-actions {
+      grid-template-columns: repeat(2, max-content);
+      margin-top: 34px;
+      align-items: center;
+    }
+
+    .metric-row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 34px;
+      align-items: stretch;
+    }
+
+    .metric {
+      padding: 22px;
+      border-radius: var(--radius-card);
+      background: linear-gradient(180deg, rgba(244, 251, 253, 0.95), rgba(232, 247, 250, 0.96));
+      border: 1px solid rgba(27, 102, 117, 0.08);
+      min-height: 146px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .metric-value {
+      font-size: 2rem;
+      color: var(--ink);
+    }
+
+    .metric-label {
+      margin-top: 8px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .dashboard-card {
+      position: relative;
+      background: linear-gradient(180deg, #32483f, #2a3d36);
+      color: #fff;
+      padding: 28px;
+      border-radius: var(--radius-panel);
+      min-height: 0;
+      overflow: hidden;
+      animation: drift 1s ease both 120ms;
+      height: 100%;
+    }
+
+    .dashboard-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 180px;
+      background: radial-gradient(circle at top right, rgba(67, 180, 255, 0.12), transparent 56%);
+      pointer-events: none;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .window-dots span {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+    }
+
+    .window-dots span:nth-child(1) {
+      background: #ff6a62;
+    }
+
+    .window-dots span:nth-child(2) {
+      background: #ffc94a;
+    }
+
+    .window-dots span:nth-child(3) {
+      background: #52d75e;
+    }
+
+    .dashboard-overview {
+      display: grid;
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dashboard-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dashboard-tag,
+    .dashboard-status,
+    .dashboard-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .dashboard-tag {
+      background: rgba(26, 199, 157, 0.12);
+      color: #cbfff2;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dashboard-status {
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.95rem;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #35d0a2;
+      box-shadow: 0 0 0 5px rgba(53, 208, 162, 0.15);
+      flex: 0 0 auto;
+    }
+
+    .dashboard-spotlight {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: center;
+      padding: 24px;
+      border-radius: var(--radius-card);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      min-height: 252px;
+    }
+
+    .spotlight-ring {
+      width: 220px;
+      aspect-ratio: 1;
+      padding: 16px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      justify-self: center;
+      background: conic-gradient(#1ed0aa 0 34%, #43b4ff 34% 72%, rgba(255, 255, 255, 0.08) 72% 100%);
+      box-shadow: 0 20px 38px rgba(10, 24, 21, 0.28);
+    }
+
+    .spotlight-ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 28px;
+      background: radial-gradient(circle at top, rgba(96, 131, 118, 0.34), #263831 68%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .spotlight-label {
+      color: rgba(255, 255, 255, 0.62);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .spotlight-ring strong {
+      display: block;
+      margin: 10px 0 4px;
+      font-family: "Outfit", sans-serif;
+      font-size: 4rem;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .spotlight-ring small {
+      color: #d9fff5;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .spotlight-copy h3 {
+      margin: 0;
+      color: #ffffff;
+      font-size: clamp(1.9rem, 2.5vw, 2.4rem);
+      line-height: 0.98;
+    }
+
+    .spotlight-copy p {
+      margin: 16px 0 0;
+      color: rgba(255, 255, 255, 0.74);
+      line-height: 1.75;
+      font-size: 1rem;
+      max-width: 34ch;
+    }
+
+    .dashboard-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .dashboard-pill {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      min-height: 42px;
+    }
+
+    .dashboard-track {
+      display: grid;
+      gap: 12px;
+    }
+
+    .track-step {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      min-height: 94px;
+      padding: 18px 18px;
+      border-radius: var(--radius-card);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .track-bullet {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-chip);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.82);
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .track-bullet.track-active {
+      background: linear-gradient(135deg, #1ed0aa, #43b4ff);
+      color: #10231d;
+      box-shadow: 0 14px 30px rgba(38, 190, 182, 0.28);
+    }
+
+    .track-copy strong {
+      display: block;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .track-copy p {
+      margin: 4px 0 0;
+      color: rgba(255, 255, 255, 0.66);
+      line-height: 1.55;
+      font-size: 0.93rem;
+    }
+
+    .track-time {
+      color: rgba(255, 255, 255, 0.76);
+      font-family: "Outfit", sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .dashboard-insights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .insight-card {
+      padding: 22px 20px;
+      border-radius: var(--radius-card);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      min-height: 148px;
+    }
+
+    .insight-label {
+      display: block;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .insight-card strong {
+      display: block;
+      margin-top: 12px;
+      color: #ffffff;
+      font-family: "Outfit", sans-serif;
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .insight-meta {
+      margin-top: 8px;
+      color: rgba(255, 255, 255, 0.68);
+      line-height: 1.5;
+      font-size: 0.92rem;
+    }
+
+    section {
+      position: relative;
+      padding: var(--section-pad) 34px 0;
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 34px;
+      right: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(21, 50, 61, 0.08), transparent);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 26px;
+    }
+
+    .section-kicker {
+      color: var(--teal-deep);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(2.2rem, 4vw, 4rem);
+      line-height: 0.98;
+      max-width: 10ch;
+    }
+
+    .section-lead {
+      max-width: 52ch;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .section-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .feature-card,
+    .step-card,
+    .story-card,
+    .testimonial-card,
+    .proof-card {
+      background: rgba(255, 255, 255, 0.84);
+      border-radius: var(--radius-card);
+      padding: var(--card-pad);
+      height: 100%;
+    }
+
+    .card-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: var(--radius-chip);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--blue-soft), #ffffff);
+      border: 1px solid rgba(47, 125, 225, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .feature-card:nth-child(2) .card-icon,
+    .step-card:nth-child(2) .card-icon,
+    .proof-card:nth-child(2) .card-icon {
+      background: linear-gradient(180deg, #ddf8f4, #ffffff);
+      border-color: rgba(26, 167, 161, 0.12);
+    }
+
+    .feature-card:nth-child(3) .card-icon,
+    .step-card:nth-child(3) .card-icon {
+      background: linear-gradient(180deg, #fff1db, #ffffff);
+      border-color: rgba(255, 168, 77, 0.15);
+    }
+
+    .feature-card h3,
+    .step-card h3,
+    .story-card h3,
+    .testimonial-card h3 {
+      margin-top: 20px;
+      font-size: 1.5rem;
+    }
+
+    .feature-card p,
+    .step-card p,
+    .story-card p,
+    .testimonial-card p,
+    .proof-card p {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 1rem;
+      margin: 14px 0 0;
+    }
+
+    .steps-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+    }
+
+    .step-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-pill);
+      background: rgba(21, 50, 61, 0.06);
+      color: var(--ink);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .story-grid {
+      grid-template-columns: 1.1fr 1fr;
+    }
+
+    .story-card {
+      min-height: 320px;
+    }
+
+    .story-badge {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+    }
+
+    .story-badge.before {
+      background: #fff0ea;
+      color: #c86139;
+    }
+
+    .story-badge.after {
+      background: #ddf8f4;
+      color: var(--teal-deep);
+    }
+
+    .story-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .story-point {
+      display: flex;
+      gap: 12px;
+      align-items: start;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .story-point::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      margin-top: 9px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      background: currentColor;
+      opacity: 0.5;
+    }
+
+    .proof-strip {
+      grid-template-columns: 1.15fr 1fr;
+      align-items: stretch;
+    }
+
+    .proof-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proof-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -30px -30px auto;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(26, 167, 161, 0.2), transparent 68%);
+      pointer-events: none;
+    }
+
+    .stats-row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 18px;
+    }
+
+    .stat-box {
+      padding: 22px;
+      border-radius: var(--radius-card);
+      background: rgba(244, 251, 253, 0.96);
+      border: 1px solid rgba(21, 50, 61, 0.06);
+      min-height: 136px;
+    }
+
+    .stat-value {
+      font-size: 2.25rem;
+      color: var(--ink);
+    }
+
+    .stat-label {
+      margin-top: 8px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .testimonial-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 18px;
+      align-items: stretch;
+    }
+
+    .testimonial-quote {
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: var(--ink);
+    }
+
+    .testimonial-meta {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .cta-band {
+      margin: var(--section-pad) 34px 34px;
+      padding: 36px;
+      border-radius: var(--radius-panel);
+      background:
+        radial-gradient(circle at top right, rgba(44, 173, 189, 0.2), transparent 24%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(233, 247, 249, 0.94));
+    }
+
+    .footer-row {
+      grid-template-columns: 1fr max-content;
+      align-items: center;
+    }
+
+    .cta-band h2 {
+      max-width: 11ch;
+    }
+
+    .footer-copy {
+      max-width: 58ch;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-top: 14px;
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    html[lang="ar"] body,
+    html[lang="ar"] .button,
+    html[lang="ar"] .lang-switch button {
+      font-family: "Tajawal", "Segoe UI", sans-serif;
+    }
+
+    html[lang="ar"] h1,
+    html[lang="ar"] h2,
+    html[lang="ar"] h3,
+    html[lang="ar"] .brand,
+    html[lang="ar"] .metric-value,
+    html[lang="ar"] .stat-value {
+      font-family: "Tajawal", "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    html[lang="ar"] .eyebrow,
+    html[lang="ar"] .section-kicker,
+    html[lang="ar"] .dashboard-tag,
+    html[lang="ar"] .spotlight-label,
+    html[lang="ar"] .insight-label {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    html[dir="rtl"] .topbar,
+    html[dir="rtl"] .section-head,
+    html[dir="rtl"] .footer-row,
+    html[dir="rtl"] .dashboard-topline,
+    html[dir="rtl"] .dashboard-spotlight,
+    html[dir="rtl"] .track-step,
+    html[dir="rtl"] .story-point {
+      direction: rtl;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes drift {
+      from {
+        opacity: 0;
+        transform: translateY(32px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .hero-grid,
+      .story-grid,
+      .proof-strip,
+      .footer-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-actions {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      .section-grid,
+      .steps-grid,
+      .metric-row,
+      .stats-row,
+      .testimonial-grid,
+      .dashboard-insights,
+      .dashboard-spotlight {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-card {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100% - 14px, var(--container));
+        margin: 7px auto;
+        border-radius: 24px;
+      }
+
+      .topbar,
+      .hero-wrap,
+      section,
+      .cta-band {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      section::before {
+        left: 18px;
+        right: 18px;
+      }
+
+      .hero-panel,
+      .dashboard-card,
+      .feature-card,
+      .step-card,
+      .story-card,
+      .proof-card,
+      .testimonial-card,
+      .cta-band {
+        border-radius: 26px;
+      }
+
+      .brand {
+        font-size: 1.9rem;
+      }
+
+      .brand-mark {
+        width: 62px;
+        height: 62px;
+        border-radius: 18px;
+      }
+
+      h1 {
+        font-size: clamp(2.8rem, 15vw, 4.2rem);
+      }
+
+      h2 {
+        font-size: clamp(2rem, 11vw, 3rem);
+      }
+
+      .hero-copy,
+      .section-lead {
+        font-size: 1rem;
+      }
+
+      .button,
+      .lang-switch button {
+        width: 100%;
+      }
+
+      .nav-actions {
+        gap: 12px;
+      }
+
+      .spotlight-ring {
+        width: 180px;
+      }
+
+      .track-step {
+        grid-template-columns: 48px 1fr;
+      }
+
+      .track-time {
+        grid-column: 2;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" id="brandLink" href="#top" aria-label="Accueil SMART QUEUE DZ">
+        <span class="brand-mark">+</span>
+        <span data-i18n="brandName">SMART QUEUE DZ</span>
+      </a>
+
+      <div class="nav-actions">
+        <div class="lang-switch" id="langSwitch" aria-label="Selection de langue">
+          <button type="button" class="active" data-lang="fr">FR</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ar">AR</button>
+        </div>
+        <a class="button button-primary" href="mailto:infomasten@gmail.com" data-i18n="navCta">Transformer votre clinique</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="hero-wrap">
+        <div class="hero-grid">
+          <div class="hero-panel">
+            <div class="eyebrow" data-i18n="heroEyebrow">Gestion digitale des files pour cabinets modernes</div>
+            <h1 data-i18n-html="heroTitle">La fin de la <span>salle d'attente</span> commence ici.</h1>
+            <p class="hero-copy" data-i18n="heroCopy">
+              Remplacez les salles bondes, les appels repetitifs et le flux incertain par une experience de file calme, claire et pensee pour les praticiens.
+              Les patients reservent a distance, suivent leur tour en temps reel et arrivent au bon moment.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="mailto:infomasten@gmail.com" data-i18n="heroPrimaryCta">Transformer votre clinique</a>
+              <a class="button button-secondary" href="#process" data-i18n="heroSecondaryCta">Voir comment ca marche</a>
+            </div>
+            <div class="metric-row">
+              <div class="metric">
+                <div class="metric-value" data-i18n="metricOneValue">3 etapes</div>
+                <div class="metric-label" data-i18n="metricOneLabel">Chercher, reserver et suivre le tour sans saturer la reception.</div>
+              </div>
+              <div class="metric">
+                <div class="metric-value" data-i18n="metricTwoValue">Flux en direct</div>
+                <div class="metric-label" data-i18n="metricTwoLabel">Les patients savent quand partir de chez eux au lieu d'attendre dans le couloir.</div>
+              </div>
+              <div class="metric">
+                <div class="metric-value" data-i18n="metricThreeValue">Pret clinique</div>
+                <div class="metric-label" data-i18n="metricThreeLabel">Concu pour les praticiens qui veulent plus d'ordre, pas plus de bruit administratif.</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="dashboard-card" id="dashboardCard" aria-label="Apercu de la file clinique">
+            <div class="window-dots" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="dashboard-overview">
+              <div class="dashboard-topline">
+                <span class="dashboard-tag" data-i18n="dashboardTag">Flux patient en direct</span>
+                <span class="dashboard-status">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span data-i18n="dashboardStatus">Journee fluide et sous controle</span>
+                </span>
+              </div>
+
+              <div class="dashboard-spotlight">
+                <div class="spotlight-ring">
+                  <div class="spotlight-ring-inner">
+                    <span class="spotlight-label" data-i18n="dashboardEtaLabel">Prochaine arrivee</span>
+                    <strong>08</strong>
+                    <small data-i18n="dashboardEtaUnit">min</small>
+                  </div>
+                </div>
+
+                <div class="spotlight-copy">
+                  <h3 data-i18n="dashboardTitle">Les patients arrivent au bon moment, pas quand la salle est deja pleine.</h3>
+                  <p data-i18n="dashboardCopy">Le suivi du tour en direct donne au staff une vraie visibilite et aux patients une sensation immediate de calme.</p>
+                  <div class="dashboard-pill-row">
+                    <span class="dashboard-pill" data-i18n="dashboardPillOne">24 places actives</span>
+                    <span class="dashboard-pill" data-i18n="dashboardPillTwo">92% arrivees preparees</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dashboard-track">
+                <div class="track-step">
+                  <span class="track-bullet">01</span>
+                  <div class="track-copy">
+                    <strong data-i18n="trackOneTitle">Reservation confirmee</strong>
+                    <p data-i18n="trackOneCopy">Le patient prend sa place depuis son telephone.</p>
+                  </div>
+                  <span class="track-time" data-i18n="trackOneTime">09:40</span>
+                </div>
+
+                <div class="track-step">
+                  <span class="track-bullet track-active">02</span>
+                  <div class="track-copy">
+                    <strong data-i18n="trackTwoTitle">Alerte d'approche</strong>
+                    <p data-i18n="trackTwoCopy">Une notification l'invite a partir au bon moment.</p>
+                  </div>
+                  <span class="track-time" data-i18n="trackTwoTime">+08 min</span>
+                </div>
+
+                <div class="track-step">
+                  <span class="track-bullet">03</span>
+                  <div class="track-copy">
+                    <strong data-i18n="trackThreeTitle">Arrivee sans attente</strong>
+                    <p data-i18n="trackThreeCopy">L'accueil sait deja qui vient et quand.</p>
+                  </div>
+                  <span class="track-time" data-i18n="trackThreeTime">Fluide</span>
+                </div>
+              </div>
+
+              <div class="dashboard-insights">
+                <div class="insight-card">
+                  <span class="insight-label" data-i18n="insightOneLabel">Temps moyen</span>
+                  <strong>11 min</strong>
+                  <p class="insight-meta" data-i18n="insightOneMeta">Visible avant l'arrivee</p>
+                </div>
+
+                <div class="insight-card">
+                  <span class="insight-label" data-i18n="insightTwoLabel">Check-ins distants</span>
+                  <strong>92%</strong>
+                  <p class="insight-meta" data-i18n="insightTwoMeta">Moins de charge a l'accueil</p>
+                </div>
+
+                <div class="insight-card">
+                  <span class="insight-label" data-i18n="insightThreeLabel">Satisfaction</span>
+                  <strong>4.8/5</strong>
+                  <p class="insight-meta" data-i18n="insightThreeMeta">Experience percue plus moderne</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <section aria-labelledby="why-us">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="whyKicker">Pourquoi les cliniques le choisissent</div>
+            <h2 id="why-us" data-i18n="whyTitle">Une journee plus calme pour les medecins, le staff et les patients.</h2>
+          </div>
+          <p class="section-lead" data-i18n="whyLead">
+            La valeur est simple: moins de chaos a l'accueil, moins d'interruptions pendant les consultations et une experience patient plus moderne des le premier contact.
+          </p>
+        </div>
+
+        <div class="section-grid">
+          <article class="feature-card">
+            <div class="card-icon">01</div>
+            <h3 data-i18n="featureOneTitle">Efficacite du temps</h3>
+            <p data-i18n="featureOneCopy">
+              Reduisez les appels repetes, les deplacements inutiles et l'incertitude des arrivées. Votre planning devient visible, votre file devient structuree et la journee avance avec moins de friction.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-icon">02</div>
+            <h3 data-i18n="featureTwoTitle">Satisfaction patient</h3>
+            <p data-i18n="featureTwoCopy">
+              Les patients ne perdent plus leur temps dans une salle pleine. Ils reservent a distance, suivent leur tour en direct et arrivent plus sereins, plus informes et plus confiants.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-icon">03</div>
+            <h3 data-i18n="featureThreeTitle">Productivite du staff</h3>
+            <p data-i18n="featureThreeCopy">
+              L'equipe d'accueil passe moins de temps a repeter les memes reponses et plus de temps a aider les personnes qui en ont vraiment besoin. Le service est plus fluide et les blocages diminuent.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="process" aria-labelledby="process-title">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="processKicker">Comment ca marche</div>
+            <h2 id="process-title" data-i18n="processTitle">Chercher. Reserver. Se detendre.</h2>
+          </div>
+          <p class="section-lead" data-i18n="processLead">
+            Le parcours patient est court, intuitif et facile a adopter. Pas de jargon. Pas de configuration lourde. Juste un chemin plus clair entre la recherche et la consultation.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-index">1</div>
+            <div class="card-icon">S</div>
+            <h3 data-i18n="stepOneTitle">Chercher</h3>
+            <p data-i18n="stepOneCopy">
+              Les patients trouvent le bon cabinet, la bonne specialite ou le bon praticien et voient les disponibilites sans attendre au telephone ni rappeler plusieurs fois.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-index">2</div>
+            <div class="card-icon">B</div>
+            <h3 data-i18n="stepTwoTitle">Reserver</h3>
+            <p data-i18n="stepTwoCopy">
+              Ils prennent leur place dans la file en quelques secondes. La clinique recoit un flux d'arrivees plus propre au lieu d'une pression imprevisible a l'accueil.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-index">3</div>
+            <div class="card-icon">R</div>
+            <h3 data-i18n="stepThreeTitle">Se detendre</h3>
+            <p data-i18n="stepThreeCopy">
+              Le suivi en temps reel indique exactement quand le tour approche, pour que les patients quittent la maison au bon moment et arrivent prets, pas frustres.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="transformation-title">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="transformKicker">Du modele depasse a l'organisation</div>
+            <h2 id="transformation-title" data-i18n="transformTitle">Votre temps est votre ressource la plus precieuse.</h2>
+          </div>
+          <p class="section-lead" data-i18n="transformLead">
+            L'ancien modele cree de la pression pour tout le monde. Une file digitale remplace le stress par de la visibilite et transforme l'attente en arrivee planifiee.
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <article class="story-card">
+            <span class="story-badge before" data-i18n="beforeBadge">Avant</span>
+            <h3 data-i18n="beforeTitle">Stressant, charge, bruyant.</h3>
+            <div class="story-list">
+              <div class="story-point" data-i18n="beforePointOne">Les patients attendent trop, rappellent plusieurs fois et ne savent jamais quand ils seront vraiment recus.</div>
+              <div class="story-point" data-i18n="beforePointTwo">L'accueil jongle entre les check-ins, les appels et les personnes agacees en meme temps.</div>
+              <div class="story-point" data-i18n="beforePointThree">Les praticiens perdent en concentration parce que la journee depend d'interruptions au lieu d'une vraie structure.</div>
+            </div>
+          </article>
+
+          <article class="story-card">
+            <span class="story-badge after" data-i18n="afterBadge">Apres</span>
+            <h3 data-i18n="afterTitle">Organise, a distance, paisible.</h3>
+            <div class="story-list">
+              <div class="story-point" data-i18n="afterPointOne">Les patients rejoignent la file d'ou ils veulent et suivent leur tour en temps reel.</div>
+              <div class="story-point" data-i18n="afterPointTwo">Le staff voit une sequence d'arrivee plus claire et passe moins de temps a repeter les disponibilites.</div>
+              <div class="story-point" data-i18n="afterPointThree">Les praticiens reprennent le controle de la journee avec un accueil plus calme et plus professionnel.</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="proof-title">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="proofKicker">Preuve sociale</div>
+            <h2 id="proof-title" data-i18n="proofTitle">Des blocs prets a recevoir vos vrais chiffres et temoignages.</h2>
+          </div>
+          <p class="section-lead" data-i18n="proofLead">
+            Ces espaces sont prets pour de vrais temoignages, des metriques d'usage ou des cas clients des que vous avez des citations et des resultats mesures.
+          </p>
+        </div>
+
+        <div class="proof-strip">
+          <article class="proof-card">
+            <div class="card-icon">Dr</div>
+            <h3 data-i18n="proofCardOneTitle">Temoignages de medecins</h3>
+            <p data-i18n="proofCardOneCopy">
+              "SMART QUEUE DZ nous a aide a reduire la pression a l'accueil tout en offrant une experience plus rassurante aux patients. La file est enfin visible et la journee semble sous controle."
+            </p>
+            <p class="testimonial-meta" data-i18n="proofCardOneMeta">Exemple: Dr Sarah Benali | Medecine interne | Clinique multi-cabinets</p>
+          </article>
+
+          <article class="proof-card">
+            <div class="card-icon">TS</div>
+            <h3 data-i18n="proofCardTwoTitle">Statistiques de temps gagne</h3>
+            <p data-i18n="proofCardTwoCopy">
+              Utilisez cette zone pour afficher des chiffres de conversion comme la baisse du temps d'attente, la reduction des appels de planification et les heures rendues a l'accueil chaque mois.
+            </p>
+            <div class="stats-row">
+              <div class="stat-box">
+                <div class="stat-value">42%</div>
+                <div class="stat-label" data-i18n="statOneLabel">Exemple de baisse du temps moyen en salle d'attente</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value">31 hrs</div>
+                <div class="stat-label" data-i18n="statTwoLabel">Exemple d'heures recuperes par le staff chaque mois</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value">3.4x</div>
+                <div class="stat-label" data-i18n="statThreeLabel">Exemple de meilleure visibilite sur les arrivees patients</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="testimonial-card">
+            <div class="card-icon">01</div>
+            <h3 data-i18n="testimonialOneTitle">Professionnel par nature</h3>
+            <p class="testimonial-quote" data-i18n="testimonialOneQuote">
+              "Cela ressemble moins a une tendance d'application et plus a une vraie evolution operationnelle pour une clinique moderne."
+            </p>
+            <p class="testimonial-meta" data-i18n="testimonialOneMeta">Citation exemple pour les responsables de cabinet axes sur la credibilite et la confiance patient.</p>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="card-icon">02</div>
+            <h3 data-i18n="testimonialTwoTitle">Suivi d'arrivee clair</h3>
+            <p class="testimonial-quote" data-i18n="testimonialTwoQuote">
+              "Les patients ne demandent plus quand partir de chez eux parce que la reponse est deja dans leur poche."
+            </p>
+            <p class="testimonial-meta" data-i18n="testimonialTwoMeta">Citation exemple pour le suivi en temps reel et la reduction des confusions avant l'arrivee.</p>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="card-icon">03</div>
+            <h3 data-i18n="testimonialThreeTitle">Moins de pression a l'accueil</h3>
+            <p class="testimonial-quote" data-i18n="testimonialThreeQuote">
+              "Notre equipe passe moins de temps sur les appels repetitifs et plus de temps sur une aide patient utile."
+            </p>
+            <p class="testimonial-meta" data-i18n="testimonialThreeMeta">Citation exemple pour la productivite et l'amelioration de la charge de travail.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="cta" aria-labelledby="cta-title">
+        <div class="cta-band">
+          <div class="footer-row">
+            <div>
+              <div class="section-kicker" data-i18n="ctaKicker">Dernier appel a l'action</div>
+              <h2 id="cta-title" data-i18n="ctaTitle">Transformez votre clinique sans bouleverser tout votre fonctionnement.</h2>
+              <p class="footer-copy" data-i18n="ctaCopy">
+                Offrez aux patients la liberte de reserver a distance et de suivre leur tour en direct pendant que votre equipe retrouve le controle de l'accueil. Operations plus propres. Meilleure perception. Moins d'attente.
+              </p>
+            </div>
+            <div class="footer-actions">
+              <a class="button button-primary" href="mailto:infomasten@gmail.com" data-i18n="ctaPrimary">Transformer votre clinique</a>
+              <a class="button button-secondary" href="#" data-i18n="ctaSecondary">Demander une demo</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const translations = {
+      fr: {
+        pageTitle: "SMART QUEUE DZ | La fin de la salle d'attente",
+        metaDescription: "SMART QUEUE DZ aide les cliniques a remplacer les salles d'attente surchargees et les appels repetitifs par une file digitale simple, un suivi en temps reel et un accueil plus serein.",
+        brandAria: "Accueil SMART QUEUE DZ",
+        langAria: "Selection de langue",
+        brandName: "SMART QUEUE DZ",
+        navCta: "Transformer votre clinique",
+        heroEyebrow: "Gestion digitale des files pour cabinets modernes",
+        heroTitle: "La fin de la <span>salle d'attente</span> commence ici.",
+        heroCopy: "Remplacez les salles bondes, les appels repetitifs et le flux incertain par une experience de file calme, claire et pensee pour les praticiens. Les patients reservent a distance, suivent leur tour en temps reel et arrivent au bon moment.",
+        heroPrimaryCta: "Transformer votre clinique",
+        heroSecondaryCta: "Voir comment ca marche",
+        metricOneValue: "3 etapes",
+        metricOneLabel: "Chercher, reserver et suivre le tour sans saturer la reception.",
+        metricTwoValue: "Flux en direct",
+        metricTwoLabel: "Les patients savent quand partir de chez eux au lieu d'attendre dans le couloir.",
+        metricThreeValue: "Pret clinique",
+        metricThreeLabel: "Concu pour les praticiens qui veulent plus d'ordre, pas plus de bruit administratif.",
+        dashboardAria: "Apercu de la file clinique",
+        dashboardTag: "Flux patient en direct",
+        dashboardStatus: "Journee fluide et sous controle",
+        dashboardEtaLabel: "Prochaine arrivee",
+        dashboardEtaUnit: "min",
+        dashboardTitle: "Les patients arrivent au bon moment, pas quand la salle est deja pleine.",
+        dashboardCopy: "Le suivi du tour en direct donne au staff une vraie visibilite et aux patients une sensation immediate de calme.",
+        dashboardPillOne: "24 places actives",
+        dashboardPillTwo: "92% arrivees preparees",
+        trackOneTitle: "Reservation confirmee",
+        trackOneCopy: "Le patient prend sa place depuis son telephone.",
+        trackOneTime: "09:40",
+        trackTwoTitle: "Alerte d'approche",
+        trackTwoCopy: "Une notification l'invite a partir au bon moment.",
+        trackTwoTime: "+08 min",
+        trackThreeTitle: "Arrivee sans attente",
+        trackThreeCopy: "L'accueil sait deja qui vient et quand.",
+        trackThreeTime: "Fluide",
+        insightOneLabel: "Temps moyen",
+        insightOneMeta: "Visible avant l'arrivee",
+        insightTwoLabel: "Check-ins distants",
+        insightTwoMeta: "Moins de charge a l'accueil",
+        insightThreeLabel: "Satisfaction",
+        insightThreeMeta: "Experience percue plus moderne",
+        dashOneLabel: "Patients dans la file digitale aujourd'hui",
+        dashTwoLabel: "Rendez-vous confirmes ce matin",
+        dashThreeLabel: "Demandes urgentes signalees a l'equipe",
+        dashFourLabel: "Patients deja enregistres a distance",
+        whyKicker: "Pourquoi les cliniques le choisissent",
+        whyTitle: "Une journee plus calme pour les medecins, le staff et les patients.",
+        whyLead: "La valeur est simple: moins de chaos a l'accueil, moins d'interruptions pendant les consultations et une experience patient plus moderne des le premier contact.",
+        featureOneTitle: "Efficacite du temps",
+        featureOneCopy: "Reduisez les appels repetes, les deplacements inutiles et l'incertitude des arrivees. Votre planning devient visible, votre file devient structuree et la journee avance avec moins de friction.",
+        featureTwoTitle: "Satisfaction patient",
+        featureTwoCopy: "Les patients ne perdent plus leur temps dans une salle pleine. Ils reservent a distance, suivent leur tour en direct et arrivent plus sereins, plus informes et plus confiants.",
+        featureThreeTitle: "Productivite du staff",
+        featureThreeCopy: "L'equipe d'accueil passe moins de temps a repeter les memes reponses et plus de temps a aider les personnes qui en ont vraiment besoin. Le service est plus fluide et les blocages diminuent.",
+        processKicker: "Comment ca marche",
+        processTitle: "Chercher. Reserver. Se detendre.",
+        processLead: "Le parcours patient est court, intuitif et facile a adopter. Pas de jargon. Pas de configuration lourde. Juste un chemin plus clair entre la recherche et la consultation.",
+        stepOneTitle: "Chercher",
+        stepOneCopy: "Les patients trouvent le bon cabinet, la bonne specialite ou le bon praticien et voient les disponibilites sans attendre au telephone ni rappeler plusieurs fois.",
+        stepTwoTitle: "Reserver",
+        stepTwoCopy: "Ils prennent leur place dans la file en quelques secondes. La clinique recoit un flux d'arrivees plus propre au lieu d'une pression imprevisible a l'accueil.",
+        stepThreeTitle: "Se detendre",
+        stepThreeCopy: "Le suivi en temps reel indique exactement quand le tour approche, pour que les patients quittent la maison au bon moment et arrivent prets, pas frustres.",
+        transformKicker: "Du modele depasse a l'organisation",
+        transformTitle: "Votre temps est votre ressource la plus precieuse.",
+        transformLead: "L'ancien modele cree de la pression pour tout le monde. Une file digitale remplace le stress par de la visibilite et transforme l'attente en arrivee planifiee.",
+        beforeBadge: "Avant",
+        beforeTitle: "Stressant, charge, bruyant.",
+        beforePointOne: "Les patients attendent trop, rappellent plusieurs fois et ne savent jamais quand ils seront vraiment recus.",
+        beforePointTwo: "L'accueil jongle entre les check-ins, les appels et les personnes agacees en meme temps.",
+        beforePointThree: "Les praticiens perdent en concentration parce que la journee depend d'interruptions au lieu d'une vraie structure.",
+        afterBadge: "Apres",
+        afterTitle: "Organise, a distance, paisible.",
+        afterPointOne: "Les patients rejoignent la file d'ou ils veulent et suivent leur tour en temps reel.",
+        afterPointTwo: "Le staff voit une sequence d'arrivee plus claire et passe moins de temps a repeter les disponibilites.",
+        afterPointThree: "Les praticiens reprennent le controle de la journee avec un accueil plus calme et plus professionnel.",
+        proofKicker: "Preuve sociale",
+        proofTitle: "Des blocs prets a recevoir vos vrais chiffres et temoignages.",
+        proofLead: "Ces espaces sont prets pour de vrais temoignages, des metriques d'usage ou des cas clients des que vous avez des citations et des resultats mesures.",
+        proofCardOneTitle: "Temoignages de medecins",
+        proofCardOneCopy: "\"SMART QUEUE DZ nous a aide a reduire la pression a l'accueil tout en offrant une experience plus rassurante aux patients. La file est enfin visible et la journee semble sous controle.\"",
+        proofCardOneMeta: "Exemple: Dr Sarah Benali | Medecine interne | Clinique multi-cabinets",
+        proofCardTwoTitle: "Statistiques de temps gagne",
+        proofCardTwoCopy: "Utilisez cette zone pour afficher des chiffres de conversion comme la baisse du temps d'attente, la reduction des appels de planification et les heures rendues a l'accueil chaque mois.",
+        statOneLabel: "Exemple de baisse du temps moyen en salle d'attente",
+        statTwoLabel: "Exemple d'heures recuperees par le staff chaque mois",
+        statThreeLabel: "Exemple de meilleure visibilite sur les arrivees patients",
+        testimonialOneTitle: "Professionnel par nature",
+        testimonialOneQuote: "\"Cela ressemble moins a une tendance d'application et plus a une vraie evolution operationnelle pour une clinique moderne.\"",
+        testimonialOneMeta: "Citation exemple pour les responsables de cabinet axes sur la credibilite et la confiance patient.",
+        testimonialTwoTitle: "Suivi d'arrivee clair",
+        testimonialTwoQuote: "\"Les patients ne demandent plus quand partir de chez eux parce que la reponse est deja dans leur poche.\"",
+        testimonialTwoMeta: "Citation exemple pour le suivi en temps reel et la reduction des confusions avant l'arrivee.",
+        testimonialThreeTitle: "Moins de pression a l'accueil",
+        testimonialThreeQuote: "\"Notre equipe passe moins de temps sur les appels repetitifs et plus de temps sur une aide patient utile.\"",
+        testimonialThreeMeta: "Citation exemple pour la productivite et l'amelioration de la charge de travail.",
+        ctaKicker: "Dernier appel a l'action",
+        ctaTitle: "Transformez votre clinique sans bouleverser tout votre fonctionnement.",
+        ctaCopy: "Offrez aux patients la liberte de reserver a distance et de suivre leur tour en direct pendant que votre equipe retrouve le controle de l'accueil. Operations plus propres. Meilleure perception. Moins d'attente.",
+        ctaPrimary: "Transformer votre clinique",
+        ctaSecondary: "Demander une demo"
+      },
+      en: {
+        pageTitle: "SMART QUEUE DZ | The End of the Waiting Room",
+        metaDescription: "SMART QUEUE DZ helps clinics replace crowded waiting rooms and endless phone calls with a simple digital queue, live turn tracking, and a calmer front desk.",
+        brandAria: "SMART QUEUE DZ home",
+        langAria: "Language selector",
+        brandName: "SMART QUEUE DZ",
+        navCta: "Transform Your Clinic",
+        heroEyebrow: "Digital queue management for modern practices",
+        heroTitle: "The end of the <span>waiting room</span> starts here.",
+        heroCopy: "Replace crowded lobbies, nonstop phone calls, and uncertain appointment flow with a calm, doctor-first queue experience. Patients reserve remotely, track their turn in real time, and arrive exactly when it makes sense.",
+        heroPrimaryCta: "Transform Your Clinic",
+        heroSecondaryCta: "See How It Works",
+        metricOneValue: "3 steps",
+        metricOneLabel: "Search, book, and track the turn without reception bottlenecks.",
+        metricTwoValue: "Live flow",
+        metricTwoLabel: "Patients know when to leave home instead of waiting in the hallway.",
+        metricThreeValue: "Clinic ready",
+        metricThreeLabel: "Built for established practitioners who need order, not more admin noise.",
+        dashboardAria: "Clinic queue preview",
+        dashboardTag: "Live patient flow",
+        dashboardStatus: "The day is running smoothly",
+        dashboardEtaLabel: "Next arrival",
+        dashboardEtaUnit: "min",
+        dashboardTitle: "Patients arrive when it matters, not when the room is already full.",
+        dashboardCopy: "Live turn tracking gives staff real visibility and gives patients an immediate sense of calm.",
+        dashboardPillOne: "24 active slots",
+        dashboardPillTwo: "92% prepared arrivals",
+        trackOneTitle: "Booking confirmed",
+        trackOneCopy: "The patient joins the queue directly from a phone.",
+        trackOneTime: "09:40",
+        trackTwoTitle: "Approaching turn alert",
+        trackTwoCopy: "A notification tells the patient when to leave at the right moment.",
+        trackTwoTime: "+08 min",
+        trackThreeTitle: "Arrival without waiting",
+        trackThreeCopy: "The front desk already knows who is coming and when.",
+        trackThreeTime: "Smooth",
+        insightOneLabel: "Average wait",
+        insightOneMeta: "Visible before arrival",
+        insightTwoLabel: "Remote check-ins",
+        insightTwoMeta: "Less pressure at the desk",
+        insightThreeLabel: "Satisfaction",
+        insightThreeMeta: "A more modern patient feel",
+        dashOneLabel: "Patients in today's digital queue",
+        dashTwoLabel: "Confirmed appointments this morning",
+        dashThreeLabel: "Urgent requests flagged for staff",
+        dashFourLabel: "Patients already checked in remotely",
+        whyKicker: "Why clinics choose it",
+        whyTitle: "A calmer day for doctors, staff, and patients.",
+        whyLead: "The value is simple: less chaos at the front desk, fewer interruptions during consultations, and a patient experience that feels modern from the first touchpoint.",
+        featureOneTitle: "Time Efficiency",
+        featureOneCopy: "Cut the back and forth of calls, rescheduling, and walk-in uncertainty. Your schedule becomes visible, your queue becomes structured, and your day moves with less friction.",
+        featureTwoTitle: "Patient Satisfaction",
+        featureTwoCopy: "Patients stop wasting time in crowded waiting areas. They book remotely, track their turn live, and show up informed, calmer, and more trusting of your clinic.",
+        featureThreeTitle: "Staff Productivity",
+        featureThreeCopy: "Reception teams spend less energy answering the same questions and more time helping people who truly need support. The result is smoother service and fewer daily bottlenecks.",
+        processKicker: "How it works",
+        processTitle: "Search. Book. Relax.",
+        processLead: "The patient journey is short, intuitive, and easy to adopt. No jargon. No complicated setup. Just a cleaner route from discovery to consultation.",
+        stepOneTitle: "Search",
+        stepOneCopy: "Patients find the right clinic, specialty, or practitioner and instantly view availability without waiting on hold or calling multiple times.",
+        stepTwoTitle: "Book",
+        stepTwoCopy: "They secure a place in the queue remotely in seconds. The clinic receives a cleaner arrival flow instead of unpredictable reception pressure.",
+        stepThreeTitle: "Relax",
+        stepThreeCopy: "Real-time tracking shows exactly when the turn is approaching, so patients leave home at the right moment and arrive ready, not frustrated.",
+        transformKicker: "From outdated to organized",
+        transformTitle: "Your time is your most valuable asset.",
+        transformLead: "The old model creates noise for everyone. A digital queue replaces pressure with predictability and turns waiting into a planned arrival experience.",
+        beforeBadge: "Before",
+        beforeTitle: "Stressful, crowded, noisy.",
+        beforePointOne: "Patients wait too long, call repeatedly, and feel uncertain about when they will actually be seen.",
+        beforePointTwo: "Reception staff juggle check-ins, ringing phones, and frustrated walk-ins all at once.",
+        beforePointThree: "Doctors lose focus because the day depends on interruptions instead of structure.",
+        afterBadge: "After",
+        afterTitle: "Organized, remote, peaceful.",
+        afterPointOne: "Patients join the queue from wherever they are and track their turn in real time.",
+        afterPointTwo: "Staff see a cleaner arrival sequence and spend less time repeating availability updates.",
+        afterPointThree: "Practitioners regain control of the day with a front desk that feels calmer and more professional.",
+        proofKicker: "Social proof",
+        proofTitle: "Blocks ready for your real clinic data and testimonials.",
+        proofLead: "These spaces are ready for real testimonials, usage metrics, or case studies as soon as you have measured outcomes.",
+        proofCardOneTitle: "Doctor testimonials",
+        proofCardOneCopy: "\"SMART QUEUE DZ helped us reduce front-desk pressure while giving patients a more reassuring experience. The queue is finally visible, and the day feels under control.\"",
+        proofCardOneMeta: "Example: Dr. Sarah Benali | Internal Medicine | Multi-room clinic",
+        proofCardTwoTitle: "Time saved statistics",
+        proofCardTwoCopy: "Use this area for conversion-focused numbers like reduced waiting time, fewer scheduling calls, and staff hours recovered each month.",
+        statOneLabel: "Example placeholder for lower average waiting room time",
+        statTwoLabel: "Example placeholder for monthly staff time recovered",
+        statThreeLabel: "Example placeholder for clearer patient arrival visibility",
+        testimonialOneTitle: "Professional by design",
+        testimonialOneQuote: "\"This feels less like an app trend and more like a serious operational upgrade for a modern clinic.\"",
+        testimonialOneMeta: "Placeholder quote for practice owners focused on credibility and patient trust.",
+        testimonialTwoTitle: "Clear arrival tracking",
+        testimonialTwoQuote: "\"Patients stop asking when they should leave home because the answer is already in their pocket.\"",
+        testimonialTwoMeta: "Placeholder quote for real-time tracking and reduced arrival confusion.",
+        testimonialThreeTitle: "Less front-desk pressure",
+        testimonialThreeQuote: "\"Our team spends less time on repeat calls and more time handling meaningful patient support.\"",
+        testimonialThreeMeta: "Placeholder quote for productivity and workload improvement.",
+        ctaKicker: "Final call to action",
+        ctaTitle: "Transform your clinic without transforming your whole workflow.",
+        ctaCopy: "Give patients the freedom of remote booking and live turn tracking while your staff regains control of the front desk. Cleaner operations. Better perception. Less waiting.",
+        ctaPrimary: "Transform Your Clinic",
+        ctaSecondary: "Request a Demo"
+      },
+      ar: {
+        pageTitle: "SMART QUEUE DZ | نهاية غرفة الانتظار",
+        metaDescription: "يساعد SMART QUEUE DZ العيادات على استبدال غرف الانتظار المزدحمة والمكالمات المتكررة بطابور رقمي بسيط وتتبع مباشر للدور واستقبال اكثر هدوءا.",
+        brandAria: "الصفحة الرئيسية SMART QUEUE DZ",
+        langAria: "اختيار اللغة",
+        brandName: "SMART QUEUE DZ",
+        navCta: "طوّر عيادتك",
+        heroEyebrow: "ادارة رقمية للطوابير للعيادات الحديثة",
+        heroTitle: "نهاية <span>غرفة الانتظار</span> تبدأ من هنا.",
+        heroCopy: "استبدل القاعات المزدحمة والمكالمات المستمرة وفوضى المواعيد بتجربة طابور هادئة وواضحة ومصممة للطبيب. يحجز المرضى عن بعد ويتابعون دورهم لحظة بلحظة ويصلون في الوقت المناسب.",
+        heroPrimaryCta: "طوّر عيادتك",
+        heroSecondaryCta: "شاهد كيف تعمل",
+        metricOneValue: "3 خطوات",
+        metricOneLabel: "ابحث واحجز وتابع الدور بدون ضغط على الاستقبال.",
+        metricTwoValue: "تدفق مباشر",
+        metricTwoLabel: "يعرف المرضى متى يغادرون منازلهم بدل الانتظار في الممر.",
+        metricThreeValue: "جاهز للعيادات",
+        metricThreeLabel: "مصمم للممارسين المحترفين الذين يريدون النظام لا المزيد من الضجيج الاداري.",
+        dashboardAria: "معاينة طابور العيادة",
+        dashboardTag: "تدفق المرضى مباشر",
+        dashboardStatus: "اليوم يسير بهدوء وتحت السيطرة",
+        dashboardEtaLabel: "الوصول القادم",
+        dashboardEtaUnit: "د",
+        dashboardTitle: "يصل المرضى في الوقت المناسب، لا عندما تمتلئ القاعة.",
+        dashboardCopy: "تتبع الدور المباشر يمنح الطاقم رؤية واضحة ويمنح المرضى شعورا فوريا بالهدوء.",
+        dashboardPillOne: "24 حجزا نشطا",
+        dashboardPillTwo: "92% وصول محضر",
+        trackOneTitle: "تم تاكيد الحجز",
+        trackOneCopy: "يحجز المريض مكانه من هاتفه.",
+        trackOneTime: "09:40",
+        trackTwoTitle: "تنبيه اقتراب الدور",
+        trackTwoCopy: "اشعار يخبره متى يغادر في اللحظة المناسبة.",
+        trackTwoTime: "+08 د",
+        trackThreeTitle: "وصول بلا انتظار",
+        trackThreeCopy: "يعرف الاستقبال مسبقا من سيصل ومتى.",
+        trackThreeTime: "سلس",
+        insightOneLabel: "متوسط الانتظار",
+        insightOneMeta: "واضح قبل الوصول",
+        insightTwoLabel: "تسجيلات عن بعد",
+        insightTwoMeta: "ضغط اقل على الاستقبال",
+        insightThreeLabel: "الرضا",
+        insightThreeMeta: "تجربة تبدو اكثر حداثة",
+        dashOneLabel: "مرضى في الطابور الرقمي اليوم",
+        dashTwoLabel: "مواعيد مؤكدة هذا الصباح",
+        dashThreeLabel: "طلبات مستعجلة تم تمييزها للفريق",
+        dashFourLabel: "مرضى سجلوا حضورهم عن بعد",
+        whyKicker: "لماذا تختاره العيادات",
+        whyTitle: "يوم اكثر هدوءا للاطباء والطاقم والمرضى.",
+        whyLead: "القيمة واضحة: فوضى اقل في الاستقبال، مقاطعات اقل اثناء الاستشارات، وتجربة مريض حديثة من اول تواصل.",
+        featureOneTitle: "كفاءة الوقت",
+        featureOneCopy: "قلل تكرار المكالمات واعادة الجدولة وعدم وضوح الوصول. يصبح جدولك مرئيا وطابورك منظما ويومك اكثر سلاسة.",
+        featureTwoTitle: "رضا المرضى",
+        featureTwoCopy: "لا يضيع المرضى وقتهم في قاعات انتظار مزدحمة. يحجزون عن بعد ويتابعون دورهم مباشرة ويصلون اكثر هدوءا وثقة.",
+        featureThreeTitle: "انتاجية الطاقم",
+        featureThreeCopy: "يقضي فريق الاستقبال وقتا اقل في تكرار الاجابات ووقتا اكثر في دعم المرضى فعلا. النتيجة خدمة اكثر سلاسة واختناقات يومية اقل.",
+        processKicker: "كيف تعمل",
+        processTitle: "ابحث. احجز. استرح.",
+        processLead: "رحلة المريض قصيرة وواضحة وسهلة التبني. بدون تعقيد. بدون مصطلحات تقنية. فقط مسار انظف من الاكتشاف الى الاستشارة.",
+        stepOneTitle: "ابحث",
+        stepOneCopy: "يعثر المرضى على العيادة او التخصص او الطبيب المناسب ويرون التوفر مباشرة بدون انتظار على الهاتف.",
+        stepTwoTitle: "احجز",
+        stepTwoCopy: "يحجزون مكانهم في الطابور خلال ثوان. وتستقبل العيادة تدفق وصول اكثر تنظيما بدل ضغط عشوائي على الاستقبال.",
+        stepThreeTitle: "استرح",
+        stepThreeCopy: "يعرض التتبع المباشر متى يقترب الدور بالضبط، فيغادر المرضى من منازلهم في الوقت المناسب ويصلون مرتاحين لا منزعجين.",
+        transformKicker: "من نظام قديم الى تنظيم واضح",
+        transformTitle: "وقتك هو اصلُك الاكثر قيمة.",
+        transformLead: "النظام القديم يخلق ضغطا على الجميع. الطابور الرقمي يستبدل التوتر بالوضوح ويحوّل الانتظار الى وصول منظم.",
+        beforeBadge: "قبل",
+        beforeTitle: "توتر، ازدحام، ضجيج.",
+        beforePointOne: "ينتظر المرضى طويلا ويتصلون مرارا ولا يعرفون متى سيتم استقبالهم فعلا.",
+        beforePointTwo: "يتعامل الاستقبال مع التسجيل والمكالمات والمرضى المنزعجين في الوقت نفسه.",
+        beforePointThree: "يفقد الاطباء تركيزهم لان سير اليوم يعتمد على المقاطعات بدل التنظيم.",
+        afterBadge: "بعد",
+        afterTitle: "منظم، عن بعد، هادئ.",
+        afterPointOne: "ينضم المرضى الى الطابور من اي مكان ويتابعون دورهم في الوقت الحقيقي.",
+        afterPointTwo: "يرى الطاقم تسلسلا اوضح للوصول ويقضي وقتا اقل في تكرار تحديثات التوفر.",
+        afterPointThree: "يستعيد الممارسون السيطرة على يومهم مع استقبال اكثر هدوءا واحترافية.",
+        proofKicker: "دليل الثقة",
+        proofTitle: "مساحات جاهزة لبيانات عيادتك وشهاداتك الحقيقية.",
+        proofLead: "هذه الاقسام جاهزة للشهادات الحقيقية والارقام العملية ودراسات الحالة بمجرد توفر النتائج المقاسة.",
+        proofCardOneTitle: "شهادات الاطباء",
+        proofCardOneCopy: "\"ساعدنا SMART QUEUE DZ على تقليل الضغط على الاستقبال مع منح المرضى تجربة اكثر طمأنينة. اصبح الطابور واضحا واخيرا صار اليوم تحت السيطرة.\"",
+        proofCardOneMeta: "مثال: د. سارة بن علي | طب داخلي | عيادة متعددة الغرف",
+        proofCardTwoTitle: "احصاءات الوقت الموفر",
+        proofCardTwoCopy: "استخدم هذه المساحة لعرض ارقام مؤثرة مثل تقليل وقت الانتظار، خفض مكالمات الحجز، واسترجاع ساعات عمل لفريق الاستقبال كل شهر.",
+        statOneLabel: "مثال لانخفاض متوسط وقت الانتظار",
+        statTwoLabel: "مثال لساعات العمل المسترجعة شهريا",
+        statThreeLabel: "مثال لتحسن وضوح وصول المرضى",
+        testimonialOneTitle: "احترافي بطبيعته",
+        testimonialOneQuote: "\"هذا لا يبدو كموضة تطبيقات، بل كتطوير تشغيلي جدي لعيادة حديثة.\"",
+        testimonialOneMeta: "اقتباس نموذجي لاصحاب العيادات الذين يهتمون بالمصداقية وثقة المرضى.",
+        testimonialTwoTitle: "تتبع وصول واضح",
+        testimonialTwoQuote: "\"لم يعد المرضى يسألون متى يخرجون من البيت، لان الجواب موجود بالفعل في هواتفهم.\"",
+        testimonialTwoMeta: "اقتباس نموذجي للتتبع المباشر وتقليل الارتباك قبل الوصول.",
+        testimonialThreeTitle: "ضغط اقل على الاستقبال",
+        testimonialThreeQuote: "\"يقضي فريقنا وقتا اقل في المكالمات المتكررة ووقتا اكثر في دعم المرضى بشكل حقيقي.\"",
+        testimonialThreeMeta: "اقتباس نموذجي لتحسن الانتاجية وعبء العمل.",
+        ctaKicker: "الدعوة الاخيرة",
+        ctaTitle: "طوّر عيادتك بدون ان تغيّر كل سير العمل لديك.",
+        ctaCopy: "امنح المرضى حرية الحجز عن بعد وتتبع الدور مباشرة، بينما يستعيد فريقك السيطرة على الاستقبال. تشغيل انظف. صورة افضل. انتظار اقل.",
+        ctaPrimary: "طوّر عيادتك",
+        ctaSecondary: "اطلب عرضا تجريبيا"
+      }
+    };
+
+    const metaDescription = document.querySelector('meta[name="description"]');
+    const brandLink = document.getElementById("brandLink");
+    const langSwitch = document.getElementById("langSwitch");
+    const dashboardCard = document.getElementById("dashboardCard");
+
+    function setLanguage(lang) {
+      const locale = translations[lang] ? lang : "fr";
+      const dict = translations[locale];
+
+      document.documentElement.lang = locale;
+      document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+      document.title = dict.pageTitle;
+      metaDescription.setAttribute("content", dict.metaDescription);
+      brandLink.setAttribute("aria-label", dict.brandAria);
+      langSwitch.setAttribute("aria-label", dict.langAria);
+      dashboardCard.setAttribute("aria-label", dict.dashboardAria);
+
+      document.querySelectorAll("[data-i18n]").forEach((node) => {
+        const key = node.dataset.i18n;
+        if (dict[key]) {
+          node.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach((node) => {
+        const key = node.dataset.i18nHtml;
+        if (dict[key]) {
+          node.innerHTML = dict[key];
+        }
+      });
+
+      document.querySelectorAll(".lang-switch button").forEach((button) => {
+        button.classList.toggle("active", button.dataset.lang === locale);
+      });
+
+      window.localStorage.setItem("smartQueueLanguage", locale);
+    }
+
+    langSwitch.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-lang]");
+      if (!button) {
+        return;
+      }
+      setLanguage(button.dataset.lang);
+    });
+
+    setLanguage(window.localStorage.getItem("smartQueueLanguage") || "fr");
+  </script>
+</body>
+</html>

@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ClinicPro – Espace Médecin</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f4fbfd;--c1:rgba(255,255,255,.9);--c2:#eef7fa;--c3:#d9edf3;
+  --navy:#15323d;--navy2:#1d4a53;--navy3:#266470;
+  --teal:#1aa7a1;--teal2:#127d7a;--teal3:#dff8f3;
+  --gold:#e6a94f;--gold2:#fff4df;
+  --green:#1eb980;--green2:#ddf7ee;
+  --red:#df6f6f;--red2:#fdeaea;
+  --purple:#8f6df5;--purple2:#efe9ff;
+  --txt:#15323d;--txt2:#617d88;--txt3:#98aeb7;
+  --border:rgba(21,50,61,.1);--border2:rgba(21,50,61,.16);
+  --shadow:0 16px 34px rgba(27,86,108,.08);
+  --shadow2:0 24px 60px rgba(27,86,108,.14);
+  --radius:24px;--rsm:16px;--rlg:34px;
+  --sw:278px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:"Manrope",sans-serif;background:
+  radial-gradient(circle at top left,rgba(26,167,161,.12),transparent 22%),
+  radial-gradient(circle at 86% 10%,rgba(47,125,225,.08),transparent 18%),
+  linear-gradient(180deg,#f9fcfd 0%,#eef6f9 100%);color:var(--txt)}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--c3);border-radius:99px}
+[dir="rtl"]{font-family:"Tajawal",sans-serif}
+
+/* ── LOGIN ── */
+#login-screen{position:fixed;inset:0;background:linear-gradient(180deg,#f9fcfd 0%,#eef6f9 100%);z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.login-bg-el{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.login-bg-el::before{content:'';position:absolute;top:-20%;left:-10%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(14,165,233,.12) 0%,transparent 70%)}
+.login-card{position:relative;z-index:1;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.75);border-radius:34px;padding:44px 40px;width:440px;backdrop-filter:blur(18px);box-shadow:var(--shadow2)}
+.lc-logo{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.lc-icon-wrap{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;background:linear-gradient(145deg,#1dc3bb,#137c79)}
+.lc-name{font-family:"Outfit",sans-serif;font-size:22px;color:var(--txt);font-weight:700}
+.lc-badge{font-size:10px;color:var(--txt3);margin-top:2px}
+.lc-title{font-size:28px;color:var(--txt);margin-bottom:6px;font-weight:800;letter-spacing:-.04em}
+.lc-sub{font-size:13px;color:var(--txt2);margin-bottom:20px}
+.role-tabs{display:flex;background:var(--c2);border-radius:999px;padding:4px;gap:4px;margin-bottom:20px;border:1px solid var(--border)}
+.role-tab{flex:1;padding:9px;border:none;background:transparent;color:var(--txt2);font-family:"Manrope",sans-serif;font-size:13px;font-weight:600;border-radius:999px;cursor:pointer;transition:all .2s}
+.role-tab.active{background:#fff;color:var(--navy);font-weight:700;box-shadow:var(--shadow)}
+.hint-box{border-radius:14px;padding:11px 13px;font-size:12px;line-height:1.7;margin-bottom:18px}
+.hint-admin{background:rgba(14,165,233,.08);border:1px solid rgba(14,165,233,.18);color:#0369a1}
+.hint-medecin{background:var(--teal3);border:1px solid rgba(26,167,161,.16);color:var(--teal2)}
+.fl{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--txt2);margin-bottom:7px}
+.fi{width:100%;background:rgba(255,255,255,.96);border:1px solid rgba(21,50,61,.1);border-radius:14px;padding:13px 14px;color:var(--txt);font-size:14px;outline:none;transition:all .2s;box-shadow:var(--shadow)}
+.fi:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(26,167,161,.12)}
+.fi::placeholder{color:var(--txt3)}
+.fg{margin-bottom:14px}
+.btn-login-submit{width:100%;padding:14px;border:none;border-radius:var(--rsm);color:#fff;font-family:"Manrope",sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;background:linear-gradient(135deg,var(--teal),var(--teal2))}
+.btn-login-submit:hover{transform:translateY(-1px)}
+.btn-login-submit.gold-btn{background:linear-gradient(135deg,#18352f,#23463d)}
+.lc-err{color:#f87171;font-size:13px;margin-top:10px;text-align:center;min-height:18px}
+.lang-switcher{display:flex;gap:5px;background:rgba(255,255,255,.94);border-radius:999px;padding:5px;border:1px solid rgba(21,50,61,.08);box-shadow:var(--shadow);margin-bottom:20px;width:fit-content}
+.lang-btn{border:none;background:transparent;color:var(--txt2);font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;transition:all .2s;font-family:"Manrope",sans-serif}
+.lang-btn.active{background:#16312d;color:#fff}
+.patient-link{margin-top:16px;text-align:center;font-size:12px;color:var(--txt3)}
+.patient-link a{color:var(--teal2);font-weight:700;text-decoration:none}
+.patient-link a:hover{text-decoration:underline}
+
+#app{display:none;width:100vw;height:100vh;flex-direction:row}
+#app.show{display:flex}
+.sidebar{width:var(--sw);flex-shrink:0;background:linear-gradient(180deg,#17333d 0%,#21434c 100%);display:flex;flex-direction:column;height:100vh;overflow:hidden;box-shadow:20px 0 60px rgba(19,49,61,.16);border-right:1px solid rgba(255,255,255,.05)}
+.sb-logo{padding:24px 22px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.07)}
+.sb-li{width:44px;height:44px;border-radius:15px;flex-shrink:0;background:linear-gradient(145deg,#1dc3bb,#137c79);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff}
+.sb-ln{font-family:"Outfit",sans-serif;font-size:18px;color:#fff}
+.sb-lv{font-size:10px;color:rgba(255,255,255,.3);margin-top:1px}
+.sb-user{margin:14px 12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 24px rgba(0,0,0,.08)}
+.sb-av{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff}
+.sb-un{font-size:13px;font-weight:600;color:#fff}
+.sb-ur{font-size:11px;color:rgba(255,255,255,.4);margin-top:1px}
+.sb-badge{font-size:10px;padding:2px 8px;border-radius:99px;font-weight:700;margin-left:auto;white-space:nowrap}
+.sb-nav{flex:1;padding:8px 10px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.sb-sec{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.2);padding:12px 10px 5px;font-weight:700}
+.nav-btn{display:flex;align-items:center;gap:11px;width:100%;border:none;background:transparent;color:rgba(255,255,255,.58);font-size:13.5px;font-weight:500;padding:12px 14px;border-radius:16px;cursor:pointer;text-align:left;transition:all .18s;position:relative}
+[dir="rtl"] .nav-btn{text-align:right}
+.nav-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-btn.active{background:rgba(26,167,161,.16);color:#cbfffb;font-weight:700}
+.nav-btn.active::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:3px;background:var(--teal);border-radius:99px}
+[dir="rtl"] .nav-btn.active::before{left:auto;right:0}
+.nav-icon{font-size:16px;min-width:20px;text-align:center}
+.notif-dot{margin-left:auto;min-width:20px;height:20px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+[dir="rtl"] .notif-dot{margin-left:0;margin-right:auto}
+.sb-ft{padding:14px 16px;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between}
+.sb-ft-txt{font-size:11px;color:rgba(255,255,255,.2)}
+.btn-logout{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.2);color:#f87171;border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer;transition:all .18s;font-family:"Manrope",sans-serif;font-weight:600}
+.btn-logout:hover{background:rgba(239,68,68,.22)}
+.main-area{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{height:72px;border-bottom:1px solid rgba(21,50,61,.08);background:rgba(255,252,248,.82);display:flex;align-items:center;padding:0 28px;gap:14px;flex-shrink:0;box-shadow:0 10px 24px rgba(21,50,61,.05);backdrop-filter:blur(12px)}
+.topbar-title{font-size:24px;color:var(--txt);flex:1;font-weight:700;letter-spacing:-.04em}
+.topbar-clock{font-size:12px;color:var(--txt2);background:#fff;padding:8px 14px;border-radius:999px;border:1px solid rgba(21,50,61,.08);box-shadow:var(--shadow)}
+.lang-pill{display:flex;gap:4px;background:#fff;border-radius:999px;padding:4px;border:1px solid rgba(21,50,61,.08);box-shadow:var(--shadow)}
+.lpill{border:none;background:transparent;color:var(--txt2);font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;cursor:pointer;transition:all .18s;font-family:"Manrope",sans-serif}
+.lpill.active{background:#16312d;color:#fff;box-shadow:none}
+.content{flex:1;overflow-y:auto;padding:30px;background:transparent}
+.page{display:none;animation:fadeUp .22s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+
+.dash-hero{background:linear-gradient(135deg,#17333d,#234a54);border-radius:28px;padding:34px 36px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;box-shadow:var(--shadow2)}
+.dash-hero::after{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(14,165,233,.15) 0%,transparent 70%)}
+.dh-title{font-size:30px;color:#fff;margin-bottom:6px;font-weight:800;letter-spacing:-.04em}
+.dh-sub{font-size:13px;color:rgba(255,255,255,.58);line-height:1.7}
+.dh-date{font-size:12px;color:var(--teal);margin-top:8px;font-weight:600}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px}
+.kpi{background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.74);border-radius:24px;padding:24px;cursor:pointer;transition:all .2s;box-shadow:var(--shadow);position:relative;overflow:hidden;backdrop-filter:blur(10px)}
+.kpi:hover{transform:translateY(-3px);box-shadow:var(--shadow2)}
+.kpi-val{font-family:"Outfit",sans-serif;font-size:34px;font-weight:700;line-height:1;margin-bottom:4px}
+.kpi-lbl{font-size:11px;color:var(--txt2);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.kpi-bar{position:absolute;bottom:0;left:0;right:0;height:3px}
+.dash-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dpanel{background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.74);border-radius:24px;padding:24px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.dp-title{font-family:"Outfit",sans-serif;font-size:16px;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.rdv-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+.rdv-row:last-child{border-bottom:none}
+.rdv-time{background:var(--teal3);color:var(--teal2);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;min-width:52px;text-align:center}
+.rdv-pname{font-size:13px;font-weight:600;flex:1}
+.rdv-sub{font-size:11px;color:var(--txt2)}
+.act-row{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.act-row:last-child{border-bottom:none}
+.act-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.act-txt{font-size:13px;line-height:1.5;color:var(--txt)}
+.act-time{font-size:11px;color:var(--txt3);margin-top:2px}
+
+
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px;gap:16px;flex-wrap:wrap}
+.ph h2{font-size:28px;color:var(--txt);font-weight:800;letter-spacing:-.04em}
+.ph p{font-size:13px;color:var(--txt2);margin-top:3px}
+.ph-r{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.toolbar{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;align-items:center}
+.si{background:#fff;border:1px solid rgba(21,50,61,.1);border-radius:999px;padding:12px 18px;color:var(--txt);font-size:13px;outline:none;min-width:260px;transition:all .2s;box-shadow:var(--shadow)}
+.si::placeholder{color:var(--txt3)}
+.si:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(26,167,161,.12)}
+.fsel{background:#fff;border:1px solid rgba(21,50,61,.1);border-radius:16px;padding:10px 12px;color:var(--txt2);font-size:13px;outline:none;cursor:pointer;box-shadow:var(--shadow)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:all .18s;white-space:nowrap;box-shadow:var(--shadow)}
+.btn-primary{background:linear-gradient(135deg,#18352f,#23463d);color:#fff}.btn-primary:hover{transform:translateY(-1px)}
+.btn-teal{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff}.btn-teal:hover{transform:translateY(-1px)}
+.btn-success{background:var(--green2);color:var(--green);border:1px solid rgba(16,185,129,.3)}.btn-success:hover{background:#a7f3d0}
+.btn-warn{background:#fef3c7;color:#d97706;border:1px solid rgba(245,158,11,.3)}.btn-warn:hover{background:#fde68a}
+.btn-danger{background:var(--red2);color:var(--red);border:1px solid rgba(239,68,68,.25)}.btn-danger:hover{background:#fecaca}
+.btn-ghost{background:#fff;color:var(--txt2);border:1px solid rgba(21,50,61,.1)}.btn-ghost:hover{background:var(--c2)}
+.btn-print{background:var(--purple2);color:var(--purple);border:1px solid rgba(139,92,246,.25)}.btn-print:hover{background:#ddd6fe}
+.btn-sm{padding:6px 12px;font-size:12px}
+
+/* ── TABLE ── */
+.tbl-wrap{background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.74);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.tbl-inner{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead{background:#17333d}
+th{padding:14px 16px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.62);font-weight:800;white-space:nowrap}
+[dir="rtl"] th{text-align:right}
+td{padding:13px 16px;border-top:1px solid var(--border);color:var(--txt);vertical-align:middle}
+tbody tr:hover{background:#eef8fb}
+.empty-td{text-align:center;padding:40px!important;color:var(--txt3);font-style:italic}
+.td-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.cell-av{display:flex;align-items:center;gap:10px}
+.mav{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+
+/* ── BADGES ── */
+.badge{font-size:11px;padding:3px 10px;border-radius:99px;font-weight:700;white-space:nowrap}
+.b-blue{background:var(--teal3);color:var(--teal2)}
+.b-green{background:var(--green2);color:var(--green)}
+.b-warn{background:var(--gold2);color:#b45309}
+.b-red{background:var(--red2);color:var(--red)}
+.b-purple{background:var(--purple2);color:var(--purple)}
+.b-navy{background:var(--c3);color:var(--navy2)}
+
+/* ── DEMANDES ── */
+.dem-card{background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.74);border-radius:24px;padding:20px 22px;margin-bottom:12px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;box-shadow:var(--shadow);transition:all .2s;backdrop-filter:blur(10px)}
+.dem-card:hover{box-shadow:var(--shadow2)}
+.dem-card.pending{border-left:4px solid var(--gold)}
+.dem-card.accepted{border-left:4px solid var(--green)}
+.dem-card.rejected{border-left:4px solid var(--red);opacity:.75}
+.dem-av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0}
+.dem-name{font-weight:700;font-size:15px;margin-bottom:3px;color:var(--navy)}
+.dem-detail{font-size:12px;color:var(--txt2);line-height:1.8}
+.dem-motif-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--teal2);background:var(--teal3);padding:2px 10px;border-radius:99px;margin-top:5px}
+.dem-actions{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+
+/* ── PRESCRIPTIONS ── */
+.rx-card{background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.74);border-radius:24px;padding:20px;margin-bottom:12px;box-shadow:var(--shadow);display:flex;gap:16px;align-items:flex-start;transition:all .2s;backdrop-filter:blur(10px)}
+.rx-card:hover{box-shadow:var(--shadow2)}
+.rx-num{width:40px;height:40px;border-radius:12px;background:var(--purple2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.rx-info{flex:1}
+.rx-title{font-weight:700;font-size:14px;color:var(--navy);margin-bottom:4px}
+.rx-meta{font-size:12px;color:var(--txt2);line-height:1.7}
+.rx-drugs{margin-top:8px;font-size:12px;color:var(--txt);background:var(--c2);border-radius:8px;padding:8px 12px;white-space:pre-line}
+
+/* ── MODAL ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(21,50,61,.38);backdrop-filter:blur(10px);z-index:500;align-items:center;justify-content:center;padding:20px}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:34px;width:100%;max-width:580px;max-height:92vh;overflow-y:auto;box-shadow:0 30px 80px rgba(21,50,61,.2);animation:mIn .25s cubic-bezier(.34,1.56,.64,1)}
+@keyframes mIn{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.mhd{display:flex;align-items:flex-start;justify-content:space-between;padding:24px 28px 18px;border-bottom:1px solid rgba(21,50,61,.08);background:linear-gradient(135deg,#17333d,#234a54);border-radius:34px 34px 0 0}
+.mhd-title{font-family:"Outfit",sans-serif;font-size:22px;color:#fff}
+.mhd-sub{font-size:12px;color:rgba(255,255,255,.4);margin-top:3px}
+.mclose{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:rgba(255,255,255,.6);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;flex-shrink:0}
+.mclose:hover{background:rgba(239,68,68,.3);color:#fff}
+.mbody{padding:22px 28px}
+.mft{padding:18px 28px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grp{margin-bottom:16px}
+.form-lbl{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--txt2);margin-bottom:7px}
+.form-inp,.form-sel,.form-ta{width:100%;background:#fff;border:1.5px solid var(--border);border-radius:var(--rsm);padding:11px 14px;color:var(--txt);font-family:"Manrope",sans-serif;font-size:14px;outline:none;transition:all .18s}
+.form-inp:focus,.form-sel:focus,.form-ta:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,165,233,.1)}
+.form-ta{min-height:90px;resize:vertical}
+.msec{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--teal);margin:18px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--teal3)}
+.msec:first-child{margin-top:0}
+.prof-banner{background:linear-gradient(135deg,#17333d,#234a54);border-radius:28px;padding:28px;display:flex;align-items:center;gap:22px;margin-bottom:20px;color:#fff;box-shadow:var(--shadow2)}
+.pav{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Outfit",sans-serif;font-size:24px;font-weight:700;color:#fff;border:3px solid rgba(255,255,255,.15);flex-shrink:0}
+.pname{font-family:"Outfit",sans-serif;font-size:22px}
+.pspec{color:var(--teal);font-size:13px;margin-top:4px;font-weight:600}
+
+/* ── TOAST ── */
+#toasts{position:fixed;bottom:22px;right:22px;display:flex;flex-direction:column;gap:8px;z-index:9000}
+[dir="rtl"] #toasts{right:auto;left:22px}
+.t-item{background:#fff;border:1px solid var(--border);border-radius:var(--rsm);padding:12px 16px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:9px;min-width:240px;box-shadow:var(--shadow2);animation:tIn .22s ease}
+@keyframes tIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+.t-item.success{border-color:rgba(16,185,129,.3);border-left:4px solid var(--green)}
+.t-item.danger{border-color:rgba(239,68,68,.3);border-left:4px solid var(--red)}
+.t-item.warn{border-color:rgba(245,158,11,.3);border-left:4px solid var(--gold)}
+.loading{text-align:center;padding:30px;color:var(--txt3);font-style:italic}
+
+@media print{#rx-print-area{display:block!important}body>*:not(#rx-print-area){display:none!important}}
+#rx-print-area{display:none}
+
+@media(max-width:768px){
+  .sidebar{position:fixed;left:-100%;top:0;bottom:0;z-index:300;transition:left .25s;width:var(--sw)}
+  .sidebar.open{left:0}
+  .main-area{width:100%}
+  .dash-cols,.form-row{grid-template-columns:1fr}
+  .dem-card{grid-template-columns:auto 1fr;grid-template-rows:auto auto}
+  .dem-actions{flex-direction:row;grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+
+<div id="rx-print-area"></div>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-bg-el"></div>
+  <div class="login-card">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('fr',this)">FR</button>
+      <button class="lang-btn" onclick="setLang('en',this)">EN</button>
+      <button class="lang-btn" onclick="setLang('ar',this)">AR</button>
+    </div>
+    <div class="lc-logo">
+      <div class="lc-icon-wrap">⚕️</div>
+      <div><div class="lc-name">ClinicPro</div><div class="lc-badge" id="lc-badge-txt">Espace médical</div></div>
+    </div>
+    <div class="lc-title" id="lc-title">Connexion</div>
+    <div class="lc-sub" id="lc-sub">Accédez à votre espace de gestion</div>
+    <div class="role-tabs">
+      <button class="role-tab active" onclick="switchRole('admin',this)" id="tab-admin"> Admin</button>
+      <button class="role-tab" onclick="switchRole('medecin',this)" id="tab-med"> Médecin</button>
+    </div>
+    <div class="hint-box hint-admin" id="lc-hint"><strong>Admin:</strong> admin / admin123</div>
+    <div class="fg"><label class="fl" id="lbl-user">Identifiant</label><input class="fi" id="l-user" type="text" autocomplete="username" placeholder=""/></div>
+    <div class="fg"><label class="fl" id="lbl-pass">Mot de passe</label><input class="fi" id="l-pass" type="password" autocomplete="current-password" placeholder="••••••••"/></div>
+    <button class="btn-login-submit" id="lc-btn" onclick="doLogin()">Se connecter →</button>
+    <div class="lc-err" id="lc-err"></div>
+    <div class="patient-link">Vous êtes patient ? <a href="clinicpro_patient.html">Accéder à l'espace patient →</a></div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-logo"><div class="sb-li">C</div><div><div class="sb-ln">ClinicPro</div><div class="sb-lv">v4.0</div></div></div>
+    <div class="sb-user">
+      <div class="sb-av" id="sb-av"></div>
+      <div style="flex:1;min-width:0"><div class="sb-un" id="sb-name"></div><div class="sb-ur" id="sb-role-txt"></div></div>
+      <div class="sb-badge" id="sb-badge"></div>
+    </div>
+    <nav class="sb-nav" id="sb-nav"></nav>
+    <div class="sb-ft"><div class="sb-ft-txt">UHBC 2026</div><button class="btn-logout" onclick="doLogout()">⏻ Quitter</button></div>
+  </aside>
+  <div class="main-area">
+    <header class="topbar">
+      <span style="cursor:pointer;font-size:19px;color:var(--txt2)" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</span>
+      <div class="topbar-title" id="tb-title">Dashboard</div>
+      <div class="lang-pill">
+        <button class="lpill active" onclick="setLang('fr',this)">FR</button>
+        <button class="lpill" onclick="setLang('en',this)">EN</button>
+        <button class="lpill" onclick="setLang('ar',this)">AR</button>
+      </div>
+      <div class="topbar-clock" id="tb-clock"></div>
+    </header>
+    <div class="content" id="content">
+
+      <!-- DASHBOARD -->
+      <div class="page active" id="pg-dashboard">
+        <div class="dash-hero">
+          <div><div class="dh-title" id="dw-title">Bonjour !</div><div class="dh-sub">Bienvenue sur votre espace de gestion médicale.</div><div class="dh-date" id="dw-date"></div></div>
+          <div style="font-size:52px;opacity:.4">⚕️</div>
+        </div>
+        <div class="kpi-grid" id="kpi-grid"></div>
+        <div class="dash-cols">
+          <div class="dpanel"><div class="dp-title"> Rendez-vous du jour</div><div id="rdv-today"><div class="loading">…</div></div></div>
+          <div class="dpanel"><div class="dp-title"> Dernières demandes</div><div id="dem-recent"><div class="loading">…</div></div></div>
+        </div>
+      </div>
+
+      <!-- DEMANDES -->
+      <div class="page" id="pg-demandes">
+        <div class="ph"><div><h2>Demandes patients</h2><p>À traiter</p></div>
+          <div class="ph-r"><select class="fsel" id="f-dem-stat" onchange="renderDemandes()"><option value="">Tous statuts</option><option>En attente</option><option>Accepté</option><option>Refusé</option></select></div></div>
+        <div id="dem-list"><div class="loading">…</div></div>
+      </div>
+
+      <!-- MÉDECINS -->
+      <div class="page" id="pg-medecins">
+        <div class="ph"><div><h2>Médecins</h2></div><div class="ph-r"><button class="btn btn-print btn-sm" onclick="printPage('medecin')">🖨</button><button class="btn btn-teal" onclick="openModal('medecin')">+ Ajouter</button></div></div>
+        <div class="toolbar"><input class="si" id="s-medecin" placeholder="🔍 Rechercher…" oninput="renderTbl('medecin')"/></div>
+        <div class="tbl-wrap"><div class="tbl-inner"><table><thead><tr><th>Médecin</th><th>Spécialité</th><th>Téléphone</th><th>Email</th><th>Identifiant</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="tb-medecin"></tbody></table></div></div>
+      </div>
+
+      <!-- PATIENTS -->
+      <div class="page" id="pg-patients">
+        <div class="ph"><div><h2>Patients</h2></div><div class="ph-r"><button class="btn btn-print btn-sm" onclick="printPage('patient')">🖨</button><button class="btn btn-teal" onclick="openModal('patient')">+ Ajouter</button></div></div>
+        <div class="toolbar"><input class="si" id="s-patient" placeholder=" Rechercher…" oninput="renderTbl('patient')"/><select class="fsel" id="f-pat-sex" onchange="renderTbl('patient')"><option value="">Tous</option><option>Masculin</option><option>Féminin</option></select></div>
+        <div class="tbl-wrap"><div class="tbl-inner"><table><thead><tr><th>Patient</th><th>Sexe</th><th>Naissance</th><th>Téléphone</th><th>Email</th><th>Inscrit le</th><th>Actions</th></tr></thead><tbody id="tb-patient"></tbody></table></div></div>
+      </div>
+
+      <!-- RDV -->
+      <div class="page" id="pg-rdv">
+        <div class="ph"><div><h2>Rendez-vous</h2></div><div class="ph-r"><button class="btn btn-print btn-sm" onclick="printPage('rdv')">🖨</button><button class="btn btn-teal" onclick="openModal('rdv')">+ Ajouter</button></div></div>
+        <div class="toolbar"><input class="si" id="s-rdv" placeholder=" Rechercher…" oninput="renderTbl('rdv')"/><select class="fsel" id="f-rdv-stat" onchange="renderTbl('rdv')"><option value="">Tous statuts</option><option>Confirmé</option><option>En attente</option><option>Annulé</option><option>Terminé</option></select></div>
+        <div class="tbl-wrap"><div class="tbl-inner"><table><thead><tr><th>Patient</th><th>Médecin</th><th>Date</th><th>Heure</th><th>Motif</th><th>Urgence</th><th>Statut</th><th>Inscrit le</th><th>Actions</th></tr></thead><tbody id="tb-rdv"></tbody></table></div></div>
+      </div>
+
+      <!-- CONSULTATIONS -->
+      <div class="page" id="pg-consultations">
+        <div class="ph"><div><h2>Consultations</h2></div><div class="ph-r"><button class="btn btn-print btn-sm" onclick="printPage('consultation')">🖨</button><button class="btn btn-teal" onclick="openModal('consultation')">+ Ajouter</button></div></div>
+        <div class="toolbar"><input class="si" id="s-consultation" placeholder="🔍 Rechercher…" oninput="renderTbl('consultation')"/></div>
+        <div class="tbl-wrap"><div class="tbl-inner"><table><thead><tr><th>Patient</th><th>Médecin</th><th>Date</th><th>Motif</th><th>Diagnostic</th><th>Traitement</th><th>Actions</th></tr></thead><tbody id="tb-consultation"></tbody></table></div></div>
+      </div>
+
+      <!-- PRESCRIPTIONS -->
+      <div class="page" id="pg-prescriptions">
+        <div class="ph"><div><h2>Prescriptions</h2><p>Ordonnances médicales</p></div><div class="ph-r"><button class="btn btn-teal" onclick="openModal('prescription')">+ Nouvelle ordonnance</button></div></div>
+        <div class="toolbar"><input class="si" id="s-prescription" placeholder="🔍 Rechercher…" oninput="renderRx(false)"/></div>
+        <div id="rx-list"><div class="loading">…</div></div>
+      </div>
+
+      <!-- PROFIL -->
+      <div class="page" id="pg-monprofil"><div class="ph"><div><h2>Mon profil</h2></div></div><div id="profil-content"></div></div>
+
+      <!-- MES RDV -->
+      <div class="page" id="pg-mesrdv">
+        <div class="ph"><div><h2>Mes rendez-vous</h2></div><div class="ph-r"><button class="btn btn-print btn-sm" onclick="printPage('rdv')">🖨</button></div></div>
+        <div class="toolbar"><input class="si" id="s-mesrdv" placeholder=" Rechercher…" oninput="renderTbl('mesrdv')"/></div>
+        <div class="tbl-wrap"><div class="tbl-inner"><table><thead><tr><th>Patient</th><th>Date</th><th>Heure</th><th>Motif</th><th>Urgence</th><th>Statut</th><th>Inscrit le</th><th>Actions</th></tr></thead><tbody id="tb-mesrdv"></tbody></table></div></div>
+      </div>
+
+      <!-- MES DEMANDES -->
+      <div class="page" id="pg-mesdemandes">
+        <div class="ph"><div><h2>Demandes patients</h2></div><div class="ph-r"><select class="fsel" id="f-mesdem-stat" onchange="renderMesDemandes()"><option value="">Tous</option><option>En attente</option><option>Accepté</option><option>Refusé</option></select></div></div>
+        <div id="mes-dem-list"><div class="loading">…</div></div>
+      </div>
+
+      <!-- MES CONSULTATIONS -->
+      <div class="page" id="pg-mesconsult">
+        <div class="ph"><div><h2>Mes consultations</h2></div><div class="ph-r"><button class="btn btn-teal" onclick="openModal('consultation')">+ Nouvelle</button></div></div>
+        <div class="toolbar"><input class="si" id="s-mesconsult" placeholder="Rechercher…" oninput="renderTbl('mesconsult')"/></div>
+        <div class="tbl-wrap"><div class="tbl-inner"><table><thead><tr><th>Patient</th><th>Date</th><th>Motif</th><th>Diagnostic</th><th>Traitement</th><th>Actions</th></tr></thead><tbody id="tb-mesconsult"></tbody></table></div></div>
+      </div>
+
+      <!-- MES PRESCRIPTIONS -->
+      <div class="page" id="pg-mesprescriptions">
+        <div class="ph"><div><h2>Mes prescriptions</h2></div><div class="ph-r"><button class="btn btn-teal" onclick="openModal('prescription')">+ Nouvelle</button></div></div>
+        <div id="mes-rx-list"><div class="loading">…</div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="modal-ov" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="mhd"><div><div class="mhd-title" id="m-title"></div><div class="mhd-sub" id="m-sub"></div></div><button class="mclose" onclick="closeModal()">✕</button></div>
+    <div class="mbody" id="m-body"></div>
+    <div class="mft"><button class="btn btn-ghost" onclick="closeModal()">Annuler</button><button class="btn btn-teal" id="m-save-btn" onclick="submitModal()">💾 Enregistrer</button></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+/* ════ DATA ════ */
+const MOTIFS=['Consultation générale','Contrôle de routine','Douleur thoracique','Céphalées / Migraines','Fièvre persistante','Douleurs abdominales','Troubles du sommeil','Suivi diabète','Suivi tension artérielle','Suivi post-opératoire','Vaccination','Bilan de santé','Consultation psychiatrique','Dermatologie','Problèmes respiratoires','Douleurs articulaires','Consultation pédiatrique','Gynécologie','Ophtalmologie','ORL','Urgence médicale','Renouvellement ordonnance','Résultats d\'analyses','Certificat médical','Autre'];
+const SPECS=['Médecine générale','Cardiologie','Pédiatrie','Gynécologie-Obstétrique','Neurologie','Psychiatrie','Dermatologie','Orthopédie','Ophtalmologie','ORL','Gastro-entérologie','Endocrinologie','Pneumologie','Urologie','Chirurgie générale','Radiologie','Anesthésiologie','Médecine interne'];
+const COLORS=['#0ea5e9','#10b981','#f59e0b','#8b5cf6','#ef4444','#06b6d4','#f97316','#6366f1'];
+const uid=()=>Math.random().toString(36).slice(2,9);
+const today=()=>new Date().toISOString().slice(0,10);
+const fmt=d=>d?new Date(d+'T00:00:00').toLocaleDateString('fr-FR'):'—';
+const san=s=>String(s||'').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+let LANG='fr';
+let DB={medecins:[],patients:[],rdvs:[],consultations:[],demandes:[],prescriptions:[]};
+function loadDB(){const s=localStorage.getItem('cp_v4');if(s)try{DB=JSON.parse(s);}catch(e){}if(!DB.prescriptions)DB.prescriptions=[];if(!DB.medecins.length)seedDB();}
+function saveDB(){localStorage.setItem('cp_v4',JSON.stringify(DB));}
+
+function seedDB(){
+  const[m1,m2,m3,m4]=[uid(),uid(),uid(),uid()];
+  DB.medecins=[
+    {id:m1,nom:'Dr. Karim Benali',spec:'Cardiologie',tel:'0555 112 233',email:'k.benali@clinic.dz',user:'benali',pass:'medecin123',color:'#0ea5e9',actif:true},
+    {id:m2,nom:'Dr. Leila Hamidi',spec:'Pédiatrie',tel:'0555 445 566',email:'l.hamidi@clinic.dz',user:'hamidi',pass:'medecin123',color:'#10b981',actif:true},
+    {id:m3,nom:'Dr. Yacine Djebbar',spec:'Médecine générale',tel:'0555 778 899',email:'y.djebbar@clinic.dz',user:'djebbar',pass:'medecin123',color:'#f59e0b',actif:true},
+    {id:m4,nom:'Dr. Samira Aouf',spec:'Neurologie',tel:'0555 001 002',email:'s.aouf@clinic.dz',user:'aouf',pass:'medecin123',color:'#8b5cf6',actif:true},
+  ];
+  const[p1,p2,p3]=[uid(),uid(),uid()];
+  DB.patients=[
+    {id:p1,nom:'Ahmed Bouzidi',sexe:'Masculin',naissance:'1985-03-12',tel:'0661 222 333',email:'a.bouzidi@gmail.com',inscrit:'2024-01-15'},
+    {id:p2,nom:'Fatima Merzouk',sexe:'Féminin',naissance:'1972-07-25',tel:'0661 444 555',email:'f.merzouk@gmail.com',inscrit:'2024-02-20'},
+    {id:p3,nom:'Omar Chennouf',sexe:'Masculin',naissance:'1990-11-01',tel:'0661 666 777',email:'o.chennouf@yahoo.fr',inscrit:'2024-03-05'},
+  ];
+  DB.rdvs=[
+    {id:uid(),patientId:p1,medecinId:m1,date:today(),heure:'09:30',motif:'Contrôle de routine',urgence:'Normal',statut:'Confirmé',inscrit:today()},
+    {id:uid(),patientId:p2,medecinId:m2,date:today(),heure:'11:00',motif:'Consultation pédiatrique',urgence:'Normal',statut:'En attente',inscrit:today()},
+  ];
+  DB.consultations=[{id:uid(),patientId:p3,medecinId:m3,date:today(),motif:'Grippe',diagnostic:'Infection virale aiguë.',traitement:'Paracétamol 500mg'}];
+  DB.demandes=[
+    {id:uid(),patientId:null,nom:'Nassima Haddad',tel:'0770 555 111',email:'',medecinId:m1,date:'2026-03-25',motif:'Douleur thoracique',urgence:'Urgent',msg:'Douleurs depuis 3 jours.',statut:'En attente',inscrit:today()},
+    {id:uid(),patientId:null,nom:'Bilal Rahmani',tel:'0550 888 222',email:'',medecinId:'',date:'2026-03-26',motif:'Bilan de santé',urgence:'Normal',msg:'',statut:'En attente',inscrit:today()},
+  ];
+  DB.prescriptions=[{id:uid(),patientId:p1,medecinId:m1,date:today(),motif:'Hypertension',medicaments:'Amlodipine 10mg — 1 comprimé/jour pendant 30 jours\nAspégic 100mg — 1 comprimé/jour',notes:'Contrôle dans 1 mois. Régime sans sel.'}];
+  saveDB();
+}
+
+/* ════ i18n ════ */
+function setLang(lang,btn){
+  LANG=lang;
+  const dir=lang==='ar'?'rtl':'ltr';
+  document.documentElement.lang=lang;
+  document.documentElement.dir=dir;
+  document.querySelectorAll('.lang-btn,.lpill').forEach(b=>b.classList.toggle('active',b.textContent.trim().toLowerCase()===lang));
+}
+function t(key){const m={nav_dashboard:'Tableau de bord',nav_demandes:'Demandes patients',nav_medecins:'Médecins',nav_patients:'Patients',nav_rdv:'Rendez-vous',nav_consult:'Consultations',nav_rx:'Prescriptions',nav_profile:'Mon profil',nav_myrdv:'Mes rendez-vous',nav_mydemandes:'Demandes patients',nav_myconsult:'Mes consultations',nav_myrx:'Mes prescriptions',today_rdv:'RDV du jour',};return m[key]||key;}
+
+/* ════ ROLE SWITCH ════ */
+let selectedRole='admin';
+function switchRole(role,btn){
+  selectedRole=role;
+  document.querySelectorAll('.role-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const hint=document.getElementById('lc-hint');
+  if(role==='admin'){hint.className='hint-box hint-admin';hint.innerHTML='<strong>Admin:</strong> admin / admin123';}
+  else{hint.className='hint-box hint-medecin';hint.innerHTML='<strong>Médecins:</strong> benali / medecin123 · hamidi · djebbar · aouf';}
+  document.getElementById('lc-err').textContent='';
+}
+
+/* ════ AUTH ════ */
+let CU=null;
+function doLogin(){
+  const u=document.getElementById('l-user').value.trim();
+  const p=document.getElementById('l-pass').value.trim();
+  document.getElementById('lc-err').textContent='';
+  if(selectedRole==='admin'){
+    if(u==='admin'&&p==='admin123'){CU={role:'admin',nom:'Administrateur',avatar:'A',color:'#0ea5e9'};startApp();}
+    else document.getElementById('lc-err').textContent='Identifiant ou mot de passe incorrect.';
+  }else{
+    const m=DB.medecins.find(x=>x.user===u&&x.pass===p&&x.actif);
+    if(m){CU={role:'medecin',nom:m.nom,avatar:m.nom.split(' ').map(w=>w[0]).join('').slice(0,2),color:m.color,medecinId:m.id,spec:m.spec};startApp();}
+    else document.getElementById('lc-err').textContent='Identifiant ou mot de passe incorrect.';
+  }
+}
+function doLogout(){CU=null;document.getElementById('app').classList.remove('show');document.getElementById('login-screen').style.display='flex';}
+document.getElementById('l-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+
+/* ════ APP START ════ */
+function startApp(){
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app').classList.add('show');
+  document.getElementById('sb-av').textContent=CU.avatar;
+  document.getElementById('sb-av').style.background=CU.color;
+  document.getElementById('sb-name').textContent=CU.nom;
+  document.getElementById('sb-role-txt').textContent=CU.role==='admin'?'Administrateur':'Médecin – '+CU.spec;
+  const b=document.getElementById('sb-badge');
+  b.textContent=CU.role==='admin'?'Admin':'Médecin';
+  b.style.cssText=CU.role==='admin'?'background:rgba(14,165,233,.15);color:#0ea5e9':'background:rgba(16,185,129,.15);color:#10b981';
+  buildNav();goPage('dashboard');
+  setInterval(()=>{document.getElementById('tb-clock').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});},1000);
+}
+
+function buildNav(){
+  const pending=DB.demandes.filter(d=>d.statut==='En attente').length;
+  const myPending=CU.role==='medecin'?DB.demandes.filter(d=>(d.medecinId===CU.medecinId||!d.medecinId)&&d.statut==='En attente').length:0;
+  const adminNav=[
+    {id:'dashboard',icon:'',label:'Tableau de bord'},
+    {id:'demandes',icon:'',label:'Demandes patients',badge:pending},
+    {id:'medecins',icon:'',label:'Médecins'},
+    {id:'patients',icon:'',label:'Patients'},
+    {id:'rdv',icon:'',label:'Rendez-vous'},
+    {id:'consultations',icon:'',label:'Consultations'},
+    {id:'prescriptions',icon:'',label:'Prescriptions'},
+  ];
+  const medecinNav=[
+    {id:'dashboard',icon:'',label:'Tableau de bord'},
+    {id:'mesdemandes',icon:'',label:'Demandes patients',badge:myPending},
+    {id:'monprofil',icon:'',label:'Mon profil'},
+    {id:'mesrdv',icon:'',label:'Mes rendez-vous'},
+    {id:'mesconsult',icon:'',label:'Mes consultations'},
+    {id:'mesprescriptions',icon:'',label:'Mes prescriptions'},
+    {id:'patients',icon:'',label:'Patients'},
+  ];
+  const pages=CU.role==='admin'?adminNav:medecinNav;
+  document.getElementById('sb-nav').innerHTML=pages.map(p=>`
+    <button class="nav-btn" data-page="${p.id}" onclick="goPage('${p.id}')">
+      <span class="nav-icon">${p.icon}</span><span>${p.label}</span>
+      ${p.badge?`<span class="notif-dot">${p.badge}</span>`:''}
+    </button>`).join('');
+}
+
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('pg-'+id)?.classList.add('active');
+  const btn=document.querySelector(`[data-page="${id}"]`);
+  if(btn){btn.classList.add('active');document.getElementById('tb-title').textContent=btn.querySelector('span:last-of-type')?.textContent||'';}
+  document.getElementById('sidebar').classList.remove('open');
+  if(id==='dashboard')renderDash();
+  else if(id==='demandes')renderDemandes();
+  else if(id==='mesdemandes')renderMesDemandes();
+  else if(id==='medecins')renderTbl('medecin');
+  else if(id==='patients')renderTbl('patient');
+  else if(id==='rdv')renderTbl('rdv');
+  else if(id==='consultations')renderTbl('consultation');
+  else if(id==='prescriptions')renderRx(false);
+  else if(id==='monprofil')renderMonProfil();
+  else if(id==='mesrdv')renderTbl('mesrdv');
+  else if(id==='mesconsult')renderTbl('mesconsult');
+  else if(id==='mesprescriptions')renderRx(true);
+}
+
+/* ════ DASHBOARD ════ */
+function renderDash(){
+  const todayStr=today();
+  const n=new Date();
+  const days=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  const months=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  document.getElementById('dw-title').textContent='Bonjour, '+CU.nom.split(' ')[0]+' !';
+  const d=document.getElementById('dw-date');
+  if(d)d.textContent=`${days[n.getDay()]} ${n.getDate()} ${months[n.getMonth()]} ${n.getFullYear()}`;
+  const myRdvs=CU.role==='admin'?DB.rdvs:DB.rdvs.filter(r=>r.medecinId===CU.medecinId);
+  const pending=DB.demandes.filter(d=>d.statut==='En attente').length;
+  const myPend=CU.role==='medecin'?DB.demandes.filter(d=>(d.medecinId===CU.medecinId||!d.medecinId)&&d.statut==='En attente').length:0;
+  const kpis=CU.role==='admin'?[
+    {val:DB.medecins.length,lbl:'Médecins',color:'#0ea5e9',page:'medecins'},
+    {val:DB.patients.length,lbl:'Patients',color:'#10b981',page:'patients'},
+    {val:pending,lbl:'Demandes',color:'#f59e0b',page:'demandes'},
+    {val:myRdvs.filter(r=>r.date===todayStr).length,lbl:'RDV aujourd\'hui',color:'#8b5cf6',page:'rdv'},
+    {val:DB.prescriptions.length,lbl:'Prescriptions',color:'#06b6d4',page:'prescriptions'},
+  ]:[
+    {val:myPend,lbl:'Demandes',color:'#f59e0b',page:'mesdemandes'},
+    {val:myRdvs.filter(r=>r.date===todayStr).length,lbl:'RDV aujourd\'hui',color:'#0ea5e9',page:'mesrdv'},
+    {val:DB.consultations.filter(c=>c.medecinId===CU.medecinId).length,lbl:'Consultations',color:'#10b981',page:'mesconsult'},
+    {val:DB.prescriptions.filter(p=>p.medecinId===CU.medecinId).length,lbl:'Prescriptions',color:'#8b5cf6',page:'mesprescriptions'},
+  ];
+  document.getElementById('kpi-grid').innerHTML=kpis.map(k=>`<div class="kpi" onclick="goPage('${k.page}')"><div class="kpi-val" style="color:${k.color}">${k.val}</div><div class="kpi-lbl">${k.lbl}</div><div class="kpi-bar" style="background:${k.color}"></div></div>`).join('');
+  const todayRdvs=myRdvs.filter(r=>r.date===todayStr);
+  document.getElementById('rdv-today').innerHTML=todayRdvs.length
+    ?todayRdvs.slice(0,5).map(r=>{const p=getP(r.patientId);const m=getM(r.medecinId);return`<div class="rdv-row"><div class="rdv-time">${r.heure}</div><div style="flex:1"><div class="rdv-pname">${san(p.nom)}</div><div class="rdv-sub">${san(r.motif)}${CU.role==='admin'?' · '+san(m.nom):''}</div></div>${statBadge(r.statut)}</div>`;}).join('')
+    :`<div style="text-align:center;padding:20px;color:var(--txt3);font-size:13px">Aucun RDV aujourd'hui</div>`;
+  const recentDems=DB.demandes.slice(-4);
+  document.getElementById('dem-recent').innerHTML=recentDems.length
+    ?recentDems.map(d=>`<div class="act-row"><div class="act-dot" style="background:${d.statut==='Accepté'?'var(--green)':d.statut==='Refusé'?'var(--red)':'var(--gold)'}"></div><div><div class="act-txt">${san(d.nom)} — ${san(d.motif)}</div><div class="act-time">${fmt(d.inscrit)} · ${statBadge(d.statut)}</div></div></div>`).join('')
+    :`<div style="color:var(--txt3);font-size:13px">—</div>`;
+}
+
+/* ════ HELPERS ════ */
+const getP=id=>DB.patients.find(p=>p.id===id)||{nom:'—',sexe:''};
+const getM=id=>DB.medecins.find(m=>m.id===id)||{nom:'—',color:'#888'};
+function av(name,color,sz=30){const i=(name||'?').split(' ').filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase();return`<div class="mav" style="background:${color||'#0ea5e9'};width:${sz}px;height:${sz}px;font-size:${sz/2.8}px">${i}</div>`;}
+function urgBadge(u){if(u==='Urgent')return'<span class="badge b-red">🔴</span>';if(u==='Très urgent')return'<span class="badge b-red">🚨</span>';return'<span class="badge b-navy">⚪</span>';}
+function statBadge(s){const m={Confirmé:'b-green',En_attente:'b-warn','En attente':'b-warn',Annulé:'b-red',Terminé:'b-blue'};return`<span class="badge ${m[s]||m[s.replace(' ','_')]||'b-navy'}">${s}</span>`;}
+
+/* ════ DEMANDES ════ */
+function renderDemandes(){const fs=document.getElementById('f-dem-stat')?.value||'';renderDemList('dem-list',DB.demandes,fs,false);}
+function renderMesDemandes(){const fs=document.getElementById('f-mesdem-stat')?.value||'';const dems=DB.demandes.filter(d=>d.medecinId===CU.medecinId||!d.medecinId);renderDemList('mes-dem-list',dems,fs,true);}
+function renderDemList(cid,dems,fs,isMed){
+  const list=document.getElementById(cid);
+  let filtered=(fs?dems.filter(d=>d.statut===fs):dems).sort((a,b)=>{const o={'En attente':0,'Accepté':1,'Refusé':2};return(o[a.statut]??1)-(o[b.statut]??1);});
+  if(!filtered.length){list.innerHTML=`<div style="text-align:center;padding:40px;color:var(--txt3)">Aucune demande.</div>`;return;}
+  list.innerHTML=filtered.map(d=>{
+    const ini=d.nom.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const rc=COLORS[Math.abs((d.nom.charCodeAt(0)||0)+(d.nom.charCodeAt(1)||0))%COLORS.length];
+    const med=d.medecinId?DB.medecins.find(m=>m.id===d.medecinId):null;
+    const cls=d.statut==='Accepté'?'accepted':d.statut==='Refusé'?'rejected':'pending';
+    return`<div class="dem-card ${cls}">
+      <div class="dem-av" style="background:${rc}">${ini}</div>
+      <div>
+        <div class="dem-name">${san(d.nom)}</div>
+        <div class="dem-detail">📅 ${fmt(d.date)} · 📞 ${san(d.tel||'—')} · ⚡ ${san(d.urgence)}${med?` · 🩺 ${san(med.nom)}`:''}</div>
+        ${d.msg?`<div style="font-size:12px;color:var(--txt2);font-style:italic;margin-top:4px">"${san(d.msg)}"</div>`:''}
+        <span class="dem-motif-tag">${san(d.motif)}</span>
+        ${d.statut==='Accepté'&&d.noteReponse?`<div style="font-size:12px;color:var(--green);background:var(--green2);border-radius:8px;padding:6px 10px;margin-top:6px">✅ ${san(d.noteReponse)}</div>`:''}
+        ${d.statut==='Refusé'&&d.noteReponse?`<div style="font-size:12px;color:var(--red);background:var(--red2);border-radius:8px;padding:6px 10px;margin-top:6px">❌ ${san(d.noteReponse)}</div>`:''}
+      </div>
+      <div class="dem-actions">
+        ${statBadge(d.statut)}
+        ${d.statut==='En attente'?`<button class="btn btn-success btn-sm" onclick="actDem('${d.id}','Accepté')">✓ Accepter</button><button class="btn btn-danger btn-sm" onclick="actDem('${d.id}','Refusé')">✕ Refuser</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+function actDem(id,action){
+  const d=DB.demandes.find(x=>x.id===id);if(!d)return;
+  const note=action==='Accepté'?'Votre rendez-vous a été confirmé.':'Votre demande n\'a pas pu être acceptée.';
+  d.statut=action;d.noteReponse=note;
+  if(action==='Accepté'){
+    const pat=DB.patients.find(p=>p.id===d.patientId);
+    if(pat){const mId=d.medecinId||DB.medecins[0]?.id;DB.rdvs.push({id:uid(),patientId:pat.id,medecinId:mId,date:d.date,heure:'09:00',motif:d.motif,urgence:d.urgence,statut:'Confirmé',inscrit:today()});}
+  }
+  saveDB();buildNav();
+  if(CU.role==='admin')renderDemandes();else renderMesDemandes();
+  toast(action==='Accepté'?'Demande acceptée – RDV créé !':'Demande refusée.',action==='Accepté'?'success':'warn');
+}
+
+/* ════ RENDER TABLES ════ */
+function renderTbl(type){
+  const q=id=>(document.getElementById('s-'+id)?.value||'').toLowerCase();
+  if(type==='medecin'){
+    const rows=DB.medecins.filter(m=>!q('medecin')||(m.nom+m.spec+m.email).toLowerCase().includes(q('medecin')));
+    document.getElementById('tb-medecin').innerHTML=rows.length?rows.map(m=>`<tr>
+      <td><div class="cell-av">${av(m.nom,m.color)}<div><div style="font-weight:600">${san(m.nom)}</div><div style="font-size:11px;color:var(--txt3)">${m.user}</div></div></div></td>
+      <td><span class="badge b-blue">${san(m.spec)}</span></td><td>${m.tel||'—'}</td><td style="font-size:12px;color:var(--txt2)">${m.email||'—'}</td>
+      <td><code style="font-size:11px;background:var(--c2);padding:3px 8px;border-radius:6px;color:var(--navy)">${m.user}</code></td>
+      <td>${m.actif?'<span class="badge b-green">Actif</span>':'<span class="badge b-red">Inactif</span>'}</td>
+      <td><div class="td-actions"><button class="btn btn-warn btn-sm" onclick="openModal('medecin','${m.id}')">✏</button><button class="btn btn-danger btn-sm" onclick="delRow('medecin','${m.id}')">✕</button></div></td>
+    </tr>`).join(''):`<tr><td class="empty-td" colspan="7">—</td></tr>`;
+  }else if(type==='patient'){
+    const fsx=document.getElementById('f-pat-sex')?.value||'';
+    const rows=DB.patients.filter(p=>(!q('patient')||(p.nom+p.tel).toLowerCase().includes(q('patient')))&&(!fsx||p.sexe===fsx));
+    document.getElementById('tb-patient').innerHTML=rows.length?rows.map(p=>`<tr>
+      <td><div class="cell-av">${av(p.nom,p.sexe==='Féminin'?'#ec4899':'#0ea5e9')}<span style="font-weight:600">${san(p.nom)}</span></div></td>
+      <td><span class="badge ${p.sexe==='Féminin'?'b-purple':'b-blue'}">${p.sexe||'—'}</span></td>
+      <td>${fmt(p.naissance)}</td><td>${p.tel||'—'}</td><td style="font-size:12px;color:var(--txt2)">${p.email||'—'}</td>
+      <td><span class="badge b-navy">📅 ${fmt(p.inscrit)}</span></td>
+      <td><div class="td-actions"><button class="btn btn-warn btn-sm" onclick="openModal('patient','${p.id}')">✏</button><button class="btn btn-danger btn-sm" onclick="delRow('patient','${p.id}')">✕</button></div></td>
+    </tr>`).join(''):`<tr><td class="empty-td" colspan="7">—</td></tr>`;
+  }else if(type==='rdv'||type==='mesrdv'){
+    const fs2=document.getElementById('f-rdv-stat')?.value||'';
+    const isMe=type==='mesrdv';
+    let rows=(isMe?DB.rdvs.filter(r=>r.medecinId===CU.medecinId):DB.rdvs).filter(r=>{const p=getP(r.patientId);const m=getM(r.medecinId);return(!q(type)||(p.nom+m.nom+r.motif).toLowerCase().includes(q(type)))&&(!fs2||r.statut===fs2);});
+    const tb=document.getElementById('tb-'+type);
+    const cols=isMe?8:9;
+    tb.innerHTML=rows.length?rows.map(r=>{const p=getP(r.patientId);const m=getM(r.medecinId);return`<tr>
+      <td><div class="cell-av">${av(p.nom,'#0ea5e9')}<span style="font-weight:600">${san(p.nom)}</span></div></td>
+      ${!isMe?`<td><div class="cell-av">${av(m.nom,m.color)}<span style="font-size:13px">${san(m.nom)}</span></div></td>`:''}
+      <td><strong>${fmt(r.date)}</strong></td><td><span class="badge b-blue">🕐 ${r.heure}</span></td>
+      <td style="font-size:13px;max-width:130px">${san(r.motif||'—')}</td>
+      <td>${urgBadge(r.urgence)} <span style="font-size:11px">${r.urgence}</span></td><td>${statBadge(r.statut)}</td>
+      <td style="font-size:11px;color:var(--txt3)">📝 ${fmt(r.inscrit)}</td>
+      <td><div class="td-actions">
+        ${isMe?`<button class="btn btn-success btn-sm" onclick="markDone('${r.id}')">✔</button>`:''}
+        <button class="btn btn-warn btn-sm" onclick="openModal('rdv','${r.id}')">✏</button>
+        <button class="btn btn-danger btn-sm" onclick="delRow('rdv','${r.id}')">✕</button>
+      </div></td>
+    </tr>`;}).join(''):`<tr><td class="empty-td" colspan="${cols}">—</td></tr>`;
+  }else if(type==='consultation'||type==='mesconsult'){
+    const isMe=type==='mesconsult';
+    let rows=(isMe?DB.consultations.filter(c=>c.medecinId===CU.medecinId):DB.consultations).filter(c=>{const p=getP(c.patientId);return!q(type)||(p.nom+(c.diagnostic||'')).toLowerCase().includes(q(type));});
+    const tb=document.getElementById('tb-'+type);
+    tb.innerHTML=rows.length?rows.map(c=>{const p=getP(c.patientId);const m=getM(c.medecinId);return`<tr>
+      <td><div class="cell-av">${av(p.nom,'#0ea5e9')}<span style="font-weight:600">${san(p.nom)}</span></div></td>
+      ${!isMe?`<td><div class="cell-av">${av(m.nom,m.color)}<span style="font-size:13px">${san(m.nom)}</span></div></td>`:''}
+      <td><strong>${fmt(c.date)}</strong></td><td style="font-size:13px;color:var(--txt2)">${san(c.motif||'—')}</td>
+      <td style="font-size:12px;max-width:160px">${san(c.diagnostic||'—')}</td>
+      <td style="font-size:12px;color:var(--teal2)">${san(c.traitement||'—')}</td>
+      <td><div class="td-actions"><button class="btn btn-warn btn-sm" onclick="openModal('consultation','${c.id}')">✏</button><button class="btn btn-danger btn-sm" onclick="delRow('consultation','${c.id}')">✕</button></div></td>
+    </tr>`;}).join(''):`<tr><td class="empty-td" colspan="${isMe?6:7}">—</td></tr>`;
+  }
+}
+function markDone(id){const r=DB.rdvs.find(x=>x.id===id);if(r){r.statut='Terminé';saveDB();renderTbl('mesrdv');toast('RDV terminé','success');}}
+
+/* ════ PRESCRIPTIONS ════ */
+function renderRx(onlyMine){
+  const cid=onlyMine?'mes-rx-list':'rx-list';
+  const rows=onlyMine?DB.prescriptions.filter(p=>p.medecinId===CU.medecinId):DB.prescriptions;
+  const q=(document.getElementById('s-prescription')?.value||'').toLowerCase();
+  const filtered=rows.filter(rx=>{const p=getP(rx.patientId);return!q||(p.nom+rx.motif+rx.medicaments).toLowerCase().includes(q);});
+  document.getElementById(cid).innerHTML=filtered.length?filtered.map(rx=>{
+    const p=getP(rx.patientId);const m=getM(rx.medecinId);
+    return`<div class="rx-card">
+      <div class="rx-num">💊</div>
+      <div class="rx-info">
+        <div class="rx-title">${san(p.nom)} <span style="font-weight:400;color:var(--txt2);font-size:12px">— ${san(m.nom)}</span></div>
+        <div class="rx-meta">📅 ${fmt(rx.date)} · ${san(rx.motif||'—')}</div>
+        <div class="rx-drugs">${san(rx.medicaments||'—')}</div>
+        ${rx.notes?`<div style="font-size:12px;color:var(--txt2);margin-top:6px;font-style:italic">📝 ${san(rx.notes)}</div>`:''}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px;align-items:flex-end;flex-shrink:0">
+        <button class="btn btn-print btn-sm" onclick="printRx('${rx.id}')">🖨 Imprimer</button>
+        <button class="btn btn-warn btn-sm" onclick="openModal('prescription','${rx.id}')">✏</button>
+        <button class="btn btn-danger btn-sm" onclick="delRow('prescription','${rx.id}')">✕</button>
+      </div>
+    </div>`;
+  }).join(''):`<div style="text-align:center;padding:40px;color:var(--txt3)">Aucune prescription.</div>`;
+}
+
+function printRx(id){
+  const rx=DB.prescriptions.find(x=>x.id===id);if(!rx)return;
+  const p=getP(rx.patientId);const m=getM(rx.medecinId);
+  const now=new Date().toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const html=`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"/><title>Ordonnance</title><style>body{font-family:Georgia,serif;padding:0;color:#0d1b35;background:#fff}.page{max-width:680px;margin:0 auto;padding:50px 60px;min-height:297mm}.header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:40px;padding-bottom:20px;border-bottom:3px solid #0d1b35}.clinic-name{font-size:26px;font-weight:700}.clinic-sub{font-size:12px;color:#4b5e7a}.doc-title{font-size:13px;font-weight:700;text-align:right}.doc-num{font-size:11px;color:#4b5e7a;margin-top:3px}.patient-box{background:#f1f4f9;border-radius:12px;padding:16px 20px;margin-bottom:30px;font-size:13px}.section{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:#4b5e7a;margin-bottom:12px;margin-top:24px}.drugs{font-size:14px;line-height:2;white-space:pre-line}.notes{font-size:12px;color:#4b5e7a;margin-top:20px;font-style:italic}.sig{margin-top:60px;text-align:right}.sig-line{width:180px;border-top:1px solid #0d1b35;margin-left:auto;margin-bottom:8px}.ft{font-size:10px;color:#94a3b8;text-align:center;margin-top:40px}</style></head><body><div class="page"><div class="header"><div><div class="clinic-name">ClinicPro</div><div class="clinic-sub">UHBC – Département informatique</div><div class="clinic-sub" style="margin-top:4px">Dr. ${san(m.nom)} · ${san((DB.medecins.find(x=>x.id===rx.medecinId)||{}).spec||'')}</div><div class="clinic-sub">${san((DB.medecins.find(x=>x.id===rx.medecinId)||{}).tel||'')} · ${san((DB.medecins.find(x=>x.id===rx.medecinId)||{}).email||'')}</div></div><div><div class="doc-title">ORDONNANCE MÉDICALE</div><div class="doc-num">Émise le ${now}</div></div></div><div class="patient-box"><strong>Patient :</strong> ${san(p.nom)}<br/>${p.naissance?`<strong>Date de naissance :</strong> ${fmt(p.naissance)}<br/>`:''}${p.tel?`<strong>Téléphone :</strong> ${san(p.tel)}<br/>`:''}<strong>Motif :</strong> ${san(rx.motif||'—')}</div><div class="section">Médicaments prescrits</div><div class="drugs">${san(rx.medicaments||'—')}</div>${rx.notes?`<div class="notes">📝 ${san(rx.notes)}</div>`:''}<div class="sig"><div class="sig-line"></div><div style="font-size:13px">Dr. ${san(m.nom)}</div></div><div class="ft">Ordonnance confidentielle · ClinicPro</div></div></body></html>`;
+  const w=window.open('','_blank');w.document.write(html);w.document.close();setTimeout(()=>w.print(),400);
+}
+
+/* ════ PROFIL ════ */
+function renderMonProfil(){
+  if(CU.role!=='medecin')return;
+  const m=DB.medecins.find(x=>x.id===CU.medecinId)||{};
+  document.getElementById('profil-content').innerHTML=`
+    <div class="prof-banner">
+      <div class="pav" style="background:${CU.color}">${CU.avatar}</div>
+      <div><div class="pname">${san(m.nom)}</div><div class="pspec">${san(m.spec)}</div><div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:6px">${san(m.email||'')} · ${san(m.tel||'')}</div></div>
+    </div>
+    <div style="background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)">
+      <div class="msec">Modifier mes informations</div>
+      <div class="form-row">
+        <div class="form-grp"><label class="form-lbl">Téléphone</label><input class="form-inp" id="fp-tel" value="${san(m.tel||'')}"/></div>
+        <div class="form-grp"><label class="form-lbl">Email</label><input class="form-inp" type="email" id="fp-email" value="${san(m.email||'')}"/></div>
+      </div>
+      <div class="form-grp"><label class="form-lbl">Nouveau mot de passe</label><input class="form-inp" type="password" id="fp-pass" placeholder="Laisser vide = inchangé"/></div>
+      <button class="btn btn-teal" onclick="saveMonProfil()">💾 Enregistrer</button>
+    </div>`;
+}
+function saveMonProfil(){
+  const m=DB.medecins.find(x=>x.id===CU.medecinId);
+  if(!m)return;
+  m.tel=document.getElementById('fp-tel').value.trim();
+  m.email=document.getElementById('fp-email').value.trim();
+  const np=document.getElementById('fp-pass').value.trim();
+  if(np)m.pass=np;
+  saveDB();toast('Profil mis à jour ✓','success');
+}
+
+/* ════ MODAL ════ */
+let _mType=null,_mId=null;
+function openModal(type,id){
+  _mType=type;_mId=id||null;
+  const set=(t,s)=>{document.getElementById('m-title').textContent=t;document.getElementById('m-sub').textContent=s||'';};
+  if(type==='medecin'){
+    const m=id?DB.medecins.find(x=>x.id===id)||{}:{};
+    set(id?'Modifier médecin':'Nouveau médecin');
+    document.getElementById('m-body').innerHTML=`
+      <div class="form-row"><div class="form-grp"><label class="form-lbl">Nom complet</label><input class="form-inp" id="f-nom" value="${san(m?.nom||'')}"/></div>
+      <div class="form-grp"><label class="form-lbl">Spécialité</label><select class="form-sel" id="f-spec">${SPECS.map(s=>`<option${m?.spec===s?' selected':''}>${s}</option>`).join('')}</select></div></div>
+      <div class="form-row"><div class="form-grp"><label class="form-lbl">Téléphone</label><input class="form-inp" id="f-tel" value="${san(m?.tel||'')}"/></div>
+      <div class="form-grp"><label class="form-lbl">Email</label><input class="form-inp" type="email" id="f-email" value="${san(m?.email||'')}"/></div></div>
+      <div class="form-row"><div class="form-grp"><label class="form-lbl">Identifiant</label><input class="form-inp" id="f-user" value="${san(m?.user||'')}"/></div>
+      <div class="form-grp"><label class="form-lbl">Mot de passe${id?' (laisser vide = inchangé)':''}</label><input class="form-inp" type="password" id="f-pass"/></div></div>`;
+  }else if(type==='patient'){
+    const m=id?DB.patients.find(x=>x.id===id)||{}:{};
+    set(id?'Modifier patient':'Nouveau patient');
+    document.getElementById('m-body').innerHTML=`
+      <div class="form-grp"><label class="form-lbl">Nom complet</label><input class="form-inp" id="f-nom" value="${san(m?.nom||'')}"/></div>
+      <div class="form-row"><div class="form-grp"><label class="form-lbl">Sexe</label><select class="form-sel" id="f-sexe"><option value="">—</option><option${m?.sexe==='Masculin'?' selected':''}>Masculin</option><option${m?.sexe==='Féminin'?' selected':''}>Féminin</option></select></div>
+      <div class="form-grp"><label class="form-lbl">Date de naissance</label><input class="form-inp" type="date" id="f-naiss" value="${san(m?.naissance||'')}"/></div></div>
+      <div class="form-row"><div class="form-grp"><label class="form-lbl">Téléphone</label><input class="form-inp" id="f-tel" value="${san(m?.tel||'')}"/></div>
+      <div class="form-grp"><label class="form-lbl">Email</label><input class="form-inp" type="email" id="f-email" value="${san(m?.email||'')}"/></div></div>`;
+  }else if(type==='rdv'){
+    const rx=id?DB.rdvs.find(x=>x.id===id)||{}:{};
+    set(id?'Modifier RDV':'Nouveau rendez-vous');
+    document.getElementById('m-body').innerHTML=`
+      <div class="form-grp"><label class="form-lbl">Patient</label><select class="form-sel" id="f-pat"><option value="">—</option>${DB.patients.map(p=>`<option value="${p.id}">${san(p.nom)}</option>`).join('')}</select></div>
+      <div class="form-grp"><label class="form-lbl">Médecin</label><select class="form-sel" id="f-med"><option value="">—</option>${DB.medecins.filter(m=>m.actif).map(m=>`<option value="${m.id}">${san(m.nom)}</option>`).join('')}</select></div>
+      <div class="form-row"><div class="form-grp"><label class="form-lbl">Date</label><input class="form-inp" type="date" id="f-date" value="${san(rx?.date||today())}"/></div>
+      <div class="form-grp"><label class="form-lbl">Heure</label><input class="form-inp" type="time" id="f-heure" value="${san(rx?.heure||'09:00')}"/></div></div>
+      <div class="form-grp"><label class="form-lbl">Motif</label><select class="form-sel" id="f-motif"><option value="">—</option>${MOTIFS.map(m=>`<option${rx?.motif===m?' selected':''}>${m}</option>`).join('')}</select></div>
+      <div class="form-row"><div class="form-grp"><label class="form-lbl">Urgence</label><select class="form-sel" id="f-urgence"><option>Normal</option><option>Urgent</option><option>Très urgent</option></select></div>
+      <div class="form-grp"><label class="form-lbl">Statut</label><select class="form-sel" id="f-stat"><option>En attente</option><option>Confirmé</option><option>Annulé</option><option>Terminé</option></select></div></div>`;
+    if(id)setTimeout(()=>{document.getElementById('f-pat').value=rx.patientId;document.getElementById('f-med').value=rx.medecinId;document.getElementById('f-stat').value=rx.statut;document.getElementById('f-urgence').value=rx.urgence;},0);
+    if(!id&&CU.medecinId)setTimeout(()=>{document.getElementById('f-med').value=CU.medecinId;},0);
+  }else if(type==='consultation'){
+    const cx=id?DB.consultations.find(x=>x.id===id)||{}:{};
+    set(id?'Modifier consultation':'Nouvelle consultation');
+    document.getElementById('m-body').innerHTML=`
+      <div class="form-grp"><label class="form-lbl">Patient</label><select class="form-sel" id="f-pat"><option value="">—</option>${DB.patients.map(p=>`<option value="${p.id}">${san(p.nom)}</option>`).join('')}</select></div>
+      <div class="form-grp"><label class="form-lbl">Médecin</label><select class="form-sel" id="f-med"><option value="">—</option>${DB.medecins.filter(m=>m.actif).map(m=>`<option value="${m.id}">${san(m.nom)}</option>`).join('')}</select></div>
+      <div class="form-row"><div class="form-grp"><label class="form-lbl">Date</label><input class="form-inp" type="date" id="f-date" value="${san(cx?.date||today())}"/></div>
+      <div class="form-grp"><label class="form-lbl">Motif</label><select class="form-sel" id="f-motif"><option value="">—</option>${MOTIFS.map(m=>`<option${cx?.motif===m?' selected':''}>${m}</option>`).join('')}</select></div></div>
+      <div class="form-grp"><label class="form-lbl">Diagnostic</label><textarea class="form-ta" id="f-diag">${san(cx?.diagnostic||'')}</textarea></div>
+      <div class="form-grp"><label class="form-lbl">Traitement</label><textarea class="form-ta" id="f-trait">${san(cx?.traitement||'')}</textarea></div>`;
+    if(id)setTimeout(()=>{document.getElementById('f-pat').value=cx.patientId;document.getElementById('f-med').value=cx.medecinId;},0);
+    if(!id&&CU.medecinId)setTimeout(()=>{document.getElementById('f-med').value=CU.medecinId;},0);
+  }else if(type==='prescription'){
+    const rx=id?DB.prescriptions.find(x=>x.id===id)||{}:{};
+    set(id?'Modifier ordonnance':'Nouvelle ordonnance');
+    document.getElementById('m-body').innerHTML=`
+      <div class="form-grp"><label class="form-lbl">Patient</label><select class="form-sel" id="f-pat"><option value="">—</option>${DB.patients.map(p=>`<option value="${p.id}">${san(p.nom)}</option>`).join('')}</select></div>
+      <div class="form-grp"><label class="form-lbl">Médecin</label><select class="form-sel" id="f-med"><option value="">—</option>${DB.medecins.filter(m=>m.actif).map(m=>`<option value="${m.id}">${san(m.nom)}</option>`).join('')}</select></div>
+      <div class="form-row"><div class="form-grp"><label class="form-lbl">Date</label><input class="form-inp" type="date" id="f-date" value="${san(rx?.date||today())}"/></div>
+      <div class="form-grp"><label class="form-lbl">Motif</label><select class="form-sel" id="f-motif"><option value="">—</option>${MOTIFS.map(m=>`<option${rx?.motif===m?' selected':''}>${m}</option>`).join('')}</select></div></div>
+      <div class="form-grp"><label class="form-lbl">Médicaments</label><textarea class="form-ta" id="f-meds" placeholder="Un médicament par ligne…">${san(rx?.medicaments||'')}</textarea></div>
+      <div class="form-grp"><label class="form-lbl">Instructions / Notes</label><textarea class="form-ta" id="f-notes">${san(rx?.notes||'')}</textarea></div>`;
+    if(id)setTimeout(()=>{document.getElementById('f-pat').value=rx.patientId;document.getElementById('f-med').value=rx.medecinId;},0);
+    if(!id&&CU.medecinId)setTimeout(()=>{document.getElementById('f-med').value=CU.medecinId;},0);
+  }
+  document.getElementById('modal-ov').classList.add('open');
+}
+function closeModal(){document.getElementById('modal-ov').classList.remove('open');_mType=null;_mId=null;}
+function submitModal(){
+  const type=_mType,id=_mId;
+  const v=i=>document.getElementById(i)?.value?.trim()||'';
+  if(type==='medecin'){
+    if(!v('f-nom')||!v('f-user')){toast('Nom et identifiant obligatoires','danger');return;}
+    if(!id&&!v('f-pass')){toast('Mot de passe obligatoire','danger');return;}
+    if(id){const m=DB.medecins.find(x=>x.id===id);m.nom=v('f-nom');m.spec=v('f-spec');m.tel=v('f-tel');m.email=v('f-email');m.user=v('f-user');if(v('f-pass'))m.pass=v('f-pass');}
+    else DB.medecins.push({id:uid(),nom:v('f-nom'),spec:v('f-spec'),tel:v('f-tel'),email:v('f-email'),user:v('f-user'),pass:v('f-pass'),color:COLORS[DB.medecins.length%COLORS.length],actif:true});
+    saveDB();renderTbl('medecin');
+  }else if(type==='patient'){
+    if(!v('f-nom')){toast('Nom obligatoire','danger');return;}
+    const data={nom:v('f-nom'),sexe:v('f-sexe'),naissance:v('f-naiss'),tel:v('f-tel'),email:v('f-email'),inscrit:today()};
+    if(id)Object.assign(DB.patients.find(x=>x.id===id),data);else DB.patients.push({id:uid(),...data});
+    saveDB();renderTbl('patient');
+  }else if(type==='rdv'){
+    if(!v('f-pat')||!v('f-med')||!v('f-date')||!v('f-heure')){toast('Champs obligatoires','danger');return;}
+    const data={patientId:v('f-pat'),medecinId:v('f-med'),date:v('f-date'),heure:v('f-heure'),motif:v('f-motif'),urgence:v('f-urgence')||'Normal',statut:v('f-stat')||'En attente',inscrit:today()};
+    if(id)Object.assign(DB.rdvs.find(x=>x.id===id),data);else DB.rdvs.push({id:uid(),...data});
+    saveDB();renderTbl('rdv');
+  }else if(type==='consultation'){
+    if(!v('f-pat')||!v('f-med')||!v('f-date')){toast('Champs obligatoires','danger');return;}
+    const data={patientId:v('f-pat'),medecinId:v('f-med'),date:v('f-date'),motif:v('f-motif'),diagnostic:v('f-diag'),traitement:v('f-trait')};
+    if(id)Object.assign(DB.consultations.find(x=>x.id===id),data);else DB.consultations.push({id:uid(),...data});
+    saveDB();renderTbl(CU.role==='admin'?'consultation':'mesconsult');
+  }else if(type==='prescription'){
+    if(!v('f-pat')||!v('f-med')||!v('f-date')||!v('f-meds')){toast('Champs obligatoires','danger');return;}
+    const data={patientId:v('f-pat'),medecinId:v('f-med'),date:v('f-date'),motif:v('f-motif'),medicaments:v('f-meds'),notes:v('f-notes')};
+    if(id)Object.assign(DB.prescriptions.find(x=>x.id===id),data);else DB.prescriptions.push({id:uid(),...data});
+    saveDB();renderRx(CU.role==='medecin');
+  }
+  toast(id?'Mis à jour ✓':'Ajouté ✓','success');
+  closeModal();
+}
+
+/* ════ DELETE ════ */
+function delRow(type,id){
+  if(!confirm('Supprimer cet enregistrement ?'))return;
+  const map={medecin:'medecins',patient:'patients',rdv:'rdvs',consultation:'consultations',prescription:'prescriptions'};
+  DB[map[type]]=DB[map[type]].filter(x=>x.id!==id);
+  saveDB();
+  if(type==='prescription')renderRx(CU.role==='medecin');else renderTbl(type);
+  toast('Supprimé','danger');
+}
+
+/* ════ PRINT ════ */
+function printPage(type){
+  const map={medecin:DB.medecins,patient:DB.patients,rdv:DB.rdvs,consultation:DB.consultations};
+  const rows=map[type]||[];
+  const titles={medecin:'Médecins',patient:'Patients',rdv:'Rendez-vous',consultation:'Consultations'};
+  const now=new Date().toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  let h='',b='';
+  if(type==='medecin'){h='<tr><th>#</th><th>Nom</th><th>Spécialité</th><th>Téléphone</th><th>Email</th></tr>';b=rows.map((m,i)=>`<tr><td>${i+1}</td><td>${m.nom}</td><td>${m.spec}</td><td>${m.tel||'—'}</td><td>${m.email||'—'}</td></tr>`).join('');}
+  else if(type==='patient'){h='<tr><th>#</th><th>Nom</th><th>Sexe</th><th>Naissance</th><th>Téléphone</th><th>Inscrit le</th></tr>';b=rows.map((p,i)=>`<tr><td>${i+1}</td><td>${p.nom}</td><td>${p.sexe||'—'}</td><td>${fmt(p.naissance)}</td><td>${p.tel||'—'}</td><td>${fmt(p.inscrit)}</td></tr>`).join('');}
+  else if(type==='rdv'){h='<tr><th>#</th><th>Patient</th><th>Médecin</th><th>Date</th><th>Heure</th><th>Motif</th><th>Statut</th></tr>';b=rows.map((r,i)=>{const p=getP(r.patientId),m=getM(r.medecinId);return`<tr><td>${i+1}</td><td>${p.nom}</td><td>${m.nom}</td><td>${fmt(r.date)}</td><td>${r.heure}</td><td>${r.motif}</td><td>${r.statut}</td></tr>`;}).join('');}
+  else if(type==='consultation'){h='<tr><th>#</th><th>Patient</th><th>Médecin</th><th>Date</th><th>Diagnostic</th><th>Traitement</th></tr>';b=rows.map((c,i)=>{const p=getP(c.patientId),m=getM(c.medecinId);return`<tr><td>${i+1}</td><td>${p.nom}</td><td>${m.nom}</td><td>${fmt(c.date)}</td><td>${c.diagnostic||'—'}</td><td>${c.traitement||'—'}</td></tr>`;}).join('');}
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"/><title>ClinicPro – ${titles[type]}</title><style>body{font-family:sans-serif;padding:30px;color:#0d1b35}.hd{display:flex;justify-content:space-between;padding-bottom:14px;border-bottom:3px solid #0d1b35;margin-bottom:20px}.tl{font-size:22px;font-weight:700}.sub{font-size:11px;color:#4b5e7a;margin-top:3px}table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;padding:10px 12px;background:#0d1b35;color:rgba(255,255,255,.7);font-size:11px;text-transform:uppercase;letter-spacing:.5px}td{padding:10px 12px;border-bottom:1px solid #e2e8f0}tr:nth-child(even){background:#f1f4f9}.ft{margin-top:20px;font-size:11px;color:#94a3b8;text-align:center}</style></head><body><div class="hd"><div><div class="tl">ClinicPro</div><div class="sub">UHBC – DAW L2 INF G06</div></div><div style="text-align:right"><div style="font-size:16px;font-weight:700">Liste des ${titles[type]}</div><div class="sub">Imprimé le ${now}</div></div></div><table><thead>${h}</thead><tbody>${b}</tbody></table><div class="ft">Document confidentiel – ClinicPro</div></body></html>`);
+  w.document.close();setTimeout(()=>w.print(),400);
+}
+
+/* ════ TOAST ════ */
+function toast(msg,type='success'){
+  const el=document.createElement('div');el.className=`t-item ${type}`;
+  const icons={success:'✓',danger:'✕',warn:'⚠',info:'ℹ'};
+  el.innerHTML=`<span style="font-size:16px">${icons[type]||'ℹ'}</span>${msg}`;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(()=>{el.style.cssText='opacity:0;transform:translateX(16px);transition:all .3s';setTimeout(()=>el.remove(),300);},3000);
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if(e.ctrlKey&&e.key==='Enter')submitModal();});
+loadDB();
+</script>
+</body>
+</html>

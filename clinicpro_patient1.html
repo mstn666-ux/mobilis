@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ClinicPro – Espace Patient</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f4fbfd;--c1:rgba(255,255,255,.9);--c2:#eef7fa;--c3:#d9edf3;
+  --navy:#15323d;--navy2:#1d4a53;
+  --teal:#1aa7a1;--teal2:#127d7a;--teal3:#dff8f3;
+  --gold:#e6a94f;--gold2:#fff4df;
+  --green:#1eb980;--green2:#ddf7ee;
+  --red:#df6f6f;--red2:#fdeaea;
+  --txt:#15323d;--txt2:#617d88;--txt3:#98aeb7;
+  --border:rgba(21,50,61,.1);
+  --shadow:0 16px 34px rgba(27,86,108,.08);
+  --shadow2:0 24px 60px rgba(27,86,108,.14);
+  --radius:24px;--rsm:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%}
+body{font-family:"Manrope",sans-serif;background:
+  radial-gradient(circle at top left,rgba(26,167,161,.10),transparent 22%),
+  linear-gradient(180deg,#f9fcfd 0%,#eef6f9 100%);
+  color:var(--txt);min-height:100%}
+[dir="rtl"]{font-family:"Tajawal",sans-serif}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--c3);border-radius:99px}
+
+/* ── REGISTER / LOGIN ── */
+#auth-screen{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100vh;padding:40px 24px}
+#auth-screen.hidden{display:none}
+.auth-header{text-align:center;align-items: center;margin-bottom:30px}
+.auth-logo{display:inline-flex;align-items:center;gap:12px;margin-bottom:16px}
+.auth-logo-icon{width:56px;height:56px;border-radius:18px;background:linear-gradient(145deg,#e6a94f,#d97706);display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;box-shadow:0 8px 20px rgba(230,169,79,.3)}
+.auth-logo-name{font-family:"Outfit",sans-serif;font-size:26px;font-weight:700;color:var(--txt)}
+.auth-eyebrow{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,);border:1px solid var(--green2);border-radius:999px;padding:8px 16px;margin-bottom:14px}
+.auth-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--teal2);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.auth-eyebrow-txt{font-size:11px;font-weight:800;color:var(--teal2);text-transform:uppercase}
+.auth-h1{font-size:40px;font-weight:800;color:var(--txt);letter-spacing:-.05em;line-height:1;margin-bottom:10px}
+.auth-h1 span{color:var(--teal2);display:inline-block;animation:float 3s ease-in-out infinite}
+.auth-sub{font-size:14px;color:var(--txt2);line-height:1.8;max-width:460px;margin:0 auto}
+.auth-card{background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.78);border-radius:34px;padding:36px 38px;width:100%;max-width:480px;box-shadow:var(--shadow2);backdrop-filter:blur(16px)}
+.auth-tabs{display:flex;background:var(--c2);border-radius:999px;padding:4px;gap:4px;margin-bottom:24px;border:1px solid var(--border)}
+.auth-tab{flex:1;padding:10px;border:none;background:transparent;color:var(--txt2);font-family:"Manrope",sans-serif;font-size:13px;font-weight:600;border-radius:999px;cursor:pointer;transition:all .2s}
+.auth-tab.active{background:#fff;color:var(--navy);font-weight:700;box-shadow:var(--shadow)}
+.auth-tab-title{font-size:20px;font-weight:800;color:var(--txt);margin-bottom:6px;letter-spacing:-.03em}
+.auth-tab-sub{font-size:12px;color:var(--txt2);margin-bottom:20px}
+.fl{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--txt2);margin-bottom:7px}
+.fi{width:100%;background:rgba(255,255,255,.96);border:1px solid rgba(21,50,61,.1);border-radius:14px;padding:13px 14px;color:var(--txt);font-size:14px;outline:none;transition:all .2s;box-shadow:var(--shadow)}
+.fi:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(230,169,79,.14)}
+.fi::placeholder{color:var(--txt3)}
+.fg{margin-bottom:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn-auth{width:100%;padding:14px;border:none;border-radius:var(--rsm);color:#fff;font-family:"Manrope",sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;background:linear-gradient(135deg,var(--teal2));box-shadow:0 8px 20px rgba(230,169,79,.3);margin-top:4px}
+.btn-auth:hover{transform:translateY(-1px)}
+.auth-err{color:#f87171;font-size:13px;margin-top:10px;text-align:center;min-height:18px}
+.auth-note{background:var(--teal2);border:1px solid var(--teal2);border-radius:12px;padding:11px 14px;font-size:12px;color:var(--bg);margin-bottom:18px;line-height:1.7}
+.lang-row{display:flex;gap:6px;margin-bottom:22px}
+.lang-btn{border:none;background:rgba(255,255,255,.94);color:var(--txt2);font-size:12px;font-weight:700;padding:7px 15px;border-radius:999px;cursor:pointer;transition:all .2s;border:1px solid rgba(21,50,61,.08)}
+.lang-btn.active{background:var(--navy);color:#fff}
+.doctor-link{margin-top:16px;text-align:center;font-size:12px;color:var(--txt3)}
+.doctor-link a{color:var(--teal2);font-weight:700;text-decoration:none}
+.doctor-link a:hover{text-decoration:underline}
+
+/* ── PORTAL ── */
+#portal{display:none}
+#portal.show{display:block}
+.pp-top{background:linear-gradient(135deg,var(--navy),#21434c);padding:0 28px;height:68px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 8px 24px rgba(19,49,61,.18)}
+.pp-logo{font-family:"Outfit",sans-serif;font-size:18px;color:#fff;display:flex;align-items:center;gap:10px;font-weight:700}
+.pp-user{display:flex;align-items:center;gap:12px}
+.pp-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#d97706);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff}
+.pp-uname{font-size:13px;color:rgba(255,255,255,.65)}
+.btn-logout{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.22);color:#f87171;border-radius:8px;padding:6px 14px;font-size:12px;cursor:pointer;transition:all .18s;font-family:"Manrope",sans-serif;font-weight:600}
+.btn-logout:hover{background:rgba(239,68,68,.28)}
+.pp-content{max-width:820px;margin:0 auto;padding:36px 22px 60px}
+.pp-welcome{background:linear-gradient(135deg,var(--navy),#21434c);border-radius:var(--radius);padding:30px 36px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;color:#fff;box-shadow:var(--shadow2)}
+.pp-w-title{font-family:"Outfit",sans-serif;font-size:22px;margin-bottom:6px}
+.pp-w-sub{font-size:13px;color:rgba(255,255,255,.5);line-height:1.6}
+.pp-tabs{display:flex;background:rgba(255,255,255,.9);border-radius:var(--rsm);padding:5px;gap:4px;margin-bottom:22px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.pp-tab{flex:1;padding:11px;border:none;background:transparent;color:var(--txt2);font-family:"Manrope",sans-serif;font-size:13px;font-weight:500;border-radius:10px;cursor:pointer;transition:all .2s}
+.pp-tab.active{background:linear-gradient(135deg,var(--gold),#d97706);color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(230,169,79,.3)}
+
+/* ── REQUEST FORM ── */
+.req-form{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.req-section{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--teal);margin:22px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--teal3)}
+.req-section:first-of-type{margin-top:0}
+.form-grp{margin-bottom:16px}
+.form-lbl{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--txt2);margin-bottom:7px}
+.form-inp,.form-sel,.form-ta{width:100%;background:#fff;border:1.5px solid var(--border);border-radius:var(--rsm);padding:11px 14px;color:var(--txt);font-family:"Manrope",sans-serif;font-size:14px;outline:none;transition:all .18s}
+.form-inp:focus,.form-sel:focus,.form-ta:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(230,169,79,.12)}
+.form-ta{min-height:90px;resize:vertical}
+.form-inp[readonly]{opacity:.6;background:var(--c2)}
+.btn-send{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;border:none;border-radius:999px;padding:13px 28px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 8px 20px rgba(26,167,161,.24)}
+.btn-send:hover{transform:translateY(-2px)}
+
+/* ── MY REQUESTS ── */
+.req-item{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:10px;display:flex;gap:14px;box-shadow:var(--shadow)}
+.req-status-bar{width:4px;border-radius:99px;flex-shrink:0;min-height:50px}
+.req-motif{font-weight:700;font-size:15px;margin-bottom:4px}
+.req-meta{font-size:12px;color:var(--txt2);line-height:1.7}
+.req-note-ok{font-size:12px;color:var(--green);background:var(--green2);border-radius:8px;padding:8px 12px;margin-top:7px}
+.req-note-denied{font-size:12px;color:var(--red);background:var(--red2);border-radius:8px;padding:8px 12px;margin-top:7px}
+.badge{font-size:11px;padding:3px 10px;border-radius:99px;font-weight:700;white-space:nowrap}
+.b-green{background:var(--green2);color:var(--green)}
+.b-warn{background:var(--gold2);color:#b45309}
+.b-red{background:var(--red2);color:var(--red)}
+
+/* ── TOAST ── */
+#toasts{position:fixed;bottom:22px;right:22px;display:flex;flex-direction:column;gap:8px;z-index:9000}
+.t-item{background:#fff;border:1px solid var(--border);border-radius:var(--rsm);padding:12px 16px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:9px;min-width:240px;box-shadow:var(--shadow2);animation:tIn .22s ease}
+@keyframes tIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+.t-item.success{border-color:rgba(16,185,129,.3);border-left:4px solid var(--green)}
+.t-item.danger{border-color:rgba(239,68,68,.3);border-left:4px solid var(--red)}
+.t-item.warn{border-color:rgba(245,158,11,.3);border-left:4px solid var(--gold)}
+
+@media(max-width:600px){
+  .form-row{grid-template-columns:1fr}
+  .auth-h1{font-size:28px}
+  .auth-card{padding:26px 20px}
+  .pp-welcome{flex-direction:column;gap:10px;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen">
+  <div class="auth-header">
+    <div class="lang-row">
+      <button class="lang-btn active" onclick="setLang('fr',this)">FR</button>
+      <button class="lang-btn" onclick="setLang('en',this)">EN</button>
+      <button class="lang-btn" onclick="setLang('ar',this)">AR</button>
+    </div>
+    <div class="auth-logo">
+      
+      <div class="auth-logo-name">ClinicPro</div>
+    </div>
+    <div class="auth-eyebrow"><div class="auth-eyebrow-dot"></div><span class="auth-eyebrow-txt">Espace Patient</span></div>
+    <h1 class="auth-h1">Prenez soin<br/>de <span>votre santé</span></h1>
+    <p class="auth-sub">Demandez un rendez-vous, suivez vos demandes et gérez votre dossier depuis votre espace personnel.</p>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchAuthTab('login',this)" id="tab-login">🔑 Connexion</button>
+      <button class="auth-tab" onclick="switchAuthTab('register',this)" id="tab-register">✨ Créer un compte</button>
+    </div>
+
+    <!-- LOGIN TAB -->
+    <div id="auth-login">
+      <div class="auth-tab-title">Bon retour !</div>
+      <div class="auth-tab-sub">Connectez-vous avec votre nom et numéro de téléphone.</div>
+      <div class="auth-note">Votre <strong>nom complet</strong> et votre <strong>numéro de téléphone</strong> servent d'identifiants.</div>
+      <div class="fg"><label class="fl">Nom complet</label><input class="fi" id="l-nom" type="text" placeholder="Prénom Nom"/></div>
+      <div class="fg"><label class="fl">Téléphone</label><input class="fi" id="l-tel" type="tel" placeholder="06XX XXX XXX"/></div>
+      <button class="btn-auth" onclick="doLogin()">Se connecter →</button>
+      <div class="auth-err" id="l-err"></div>
+    </div>
+
+    <!-- REGISTER TAB -->
+    <div id="auth-register" style="display:none">
+      <div class="auth-tab-title">Créer mon compte</div>
+      <div class="auth-tab-sub">Inscrivez-vous pour accéder à l'espace patient.</div>
+      <div class="fg"><label class="fl">Nom complet *</label><input class="fi" id="r-nom" type="text" placeholder="Prénom Nom"/></div>
+      <div class="form-row">
+        <div class="fg"><label class="fl">Téléphone *</label><input class="fi" id="r-tel" type="tel" placeholder="06XX XXX XXX"/></div>
+        <div class="fg"><label class="fl">Email</label><input class="fi" id="r-email" type="email" placeholder="email@exemple.com"/></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label class="fl">Sexe</label>
+          <select class="fi" id="r-sexe"><option value="">—</option><option>Masculin</option><option>Féminin</option></select>
+        </div>
+        <div class="fg"><label class="fl">Date de naissance</label><input class="fi" id="r-naiss" type="date"/></div>
+      </div>
+      <button class="btn-auth" onclick="doRegister()">Créer mon compte →</button>
+      <div class="auth-err" id="r-err"></div>
+    </div>
+    <div class="doctor-link">Vous êtes médecin ? <a href="clinicpro_doctor.html">Accéder à l'espace médical →</a></div>
+  </div>
+</div>
+
+<!-- PATIENT PORTAL -->
+<div id="portal">
+  <div class="pp-top">
+    <div class="pp-logo">⚕️ ClinicPro</div>
+    <div class="pp-user">
+      <div id="pp-av" class="pp-av">P</div>
+      <span id="pp-name" class="pp-uname"></span>
+      <button class="btn-logout" onclick="doLogout()">⏻ Quitter</button>
+    </div>
+  </div>
+
+  <div class="pp-content">
+    <div class="pp-welcome">
+      <div>
+        <div class="pp-w-title" id="pp-welcome-name">Bonjour !</div>
+        <div class="pp-w-sub">Demandez un rendez-vous ou suivez l'état de vos demandes.</div>
+      </div>
+      <div style="font-size:48px;opacity:.4">🏥</div>
+    </div>
+
+    <div class="pp-tabs">
+      <button class="pp-tab active" onclick="ppTab('new',this)">📝 Nouvelle demande</button>
+      <button class="pp-tab" onclick="ppTab('mine',this)">📋 Mes demandes</button>
+    </div>
+
+    <!-- NEW REQUEST -->
+    <div id="pp-new">
+      <div class="req-form">
+        <div class="req-section">Vos informations</div>
+        <div class="form-row">
+          <div class="form-grp"><label class="form-lbl">Nom complet</label><input class="form-inp" id="rq-nom" readonly/></div>
+          <div class="form-grp"><label class="form-lbl">Téléphone</label><input class="form-inp" id="rq-tel"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-grp"><label class="form-lbl">Email</label><input class="form-inp" id="rq-email" type="email"/></div>
+          <div class="form-grp"><label class="form-lbl">Date de naissance</label><input class="form-inp" id="rq-naiss" type="date"/></div>
+        </div>
+        <div class="req-section">Détails de la demande</div>
+        <div class="form-row">
+          <div class="form-grp"><label class="form-lbl">Médecin souhaité</label><select class="form-sel" id="rq-medecin"><option value="">— Indifférent —</option></select></div>
+          <div class="form-grp"><label class="form-lbl">Date souhaitée</label><input class="form-inp" id="rq-date" type="date"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-grp"><label class="form-lbl">Motif *</label><select class="form-sel" id="rq-motif"><option value="">—</option></select></div>
+          <div class="form-grp"><label class="form-lbl">Urgence</label>
+            <select class="form-sel" id="rq-urgence"><option>Normal</option><option>Urgent</option><option>Très urgent</option></select>
+          </div>
+        </div>
+        <div class="form-grp"><label class="form-lbl">Message (optionnel)</label><textarea class="form-ta" id="rq-msg" placeholder="Décrivez brièvement vos symptômes ou votre demande…"></textarea></div>
+        <div style="display:flex;justify-content:flex-end">
+          <button class="btn-send" onclick="submitDemande()">📤 Envoyer la demande</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY REQUESTS -->
+    <div id="pp-mine" style="display:none">
+      <div id="pp-mine-list"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+/* ════ DATA ════ */
+const MOTIFS=['Consultation générale','Contrôle de routine','Douleur thoracique','Céphalées / Migraines','Fièvre persistante','Douleurs abdominales','Troubles du sommeil','Suivi diabète','Suivi tension artérielle','Suivi post-opératoire','Vaccination','Bilan de santé','Consultation psychiatrique','Dermatologie','Problèmes respiratoires','Douleurs articulaires','Consultation pédiatrique','Gynécologie','Ophtalmologie','ORL','Urgence médicale','Renouvellement ordonnance','Résultats d\'analyses','Certificat médical','Autre'];
+const uid=()=>Math.random().toString(36).slice(2,9);
+const today=()=>new Date().toISOString().slice(0,10);
+const fmt=d=>d?new Date(d+'T00:00:00').toLocaleDateString('fr-FR'):'—';
+const san=s=>String(s||'').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+let LANG='fr';
+let DB={medecins:[],patients:[],rdvs:[],consultations:[],demandes:[],prescriptions:[]};
+let patientSession=null;
+
+function loadDB(){
+  const s=localStorage.getItem('cp_v4');
+  if(s)try{DB=JSON.parse(s);}catch(e){}
+  if(!DB.prescriptions)DB.prescriptions=[];
+  if(!DB.demandes)DB.demandes=[];
+  if(!DB.medecins.length)seedDB();
+}
+function saveDB(){localStorage.setItem('cp_v4',JSON.stringify(DB));}
+
+function seedDB(){
+  const[m1,m2,m3,m4]=[uid(),uid(),uid(),uid()];
+  DB.medecins=[
+    {id:m1,nom:'Dr. Karim Benali',spec:'Cardiologie',tel:'0555 112 233',email:'k.benali@clinic.dz',user:'benali',pass:'medecin123',color:'#0ea5e9',actif:true},
+    {id:m2,nom:'Dr. Leila Hamidi',spec:'Pédiatrie',tel:'0555 445 566',email:'l.hamidi@clinic.dz',user:'hamidi',pass:'medecin123',color:'#10b981',actif:true},
+    {id:m3,nom:'Dr. Yacine Djebbar',spec:'Médecine générale',tel:'0555 778 899',email:'y.djebbar@clinic.dz',user:'djebbar',pass:'medecin123',color:'#f59e0b',actif:true},
+    {id:m4,nom:'Dr. Samira Aouf',spec:'Neurologie',tel:'0555 001 002',email:'s.aouf@clinic.dz',user:'aouf',pass:'medecin123',color:'#8b5cf6',actif:true},
+  ];
+  const[p1,p2,p3]=[uid(),uid(),uid()];
+  DB.patients=[
+    {id:p1,nom:'Ahmed Bouzidi',sexe:'Masculin',naissance:'1985-03-12',tel:'0661 222 333',email:'a.bouzidi@gmail.com',inscrit:'2024-01-15'},
+    {id:p2,nom:'Fatima Merzouk',sexe:'Féminin',naissance:'1972-07-25',tel:'0661 444 555',email:'f.merzouk@gmail.com',inscrit:'2024-02-20'},
+    {id:p3,nom:'Omar Chennouf',sexe:'Masculin',naissance:'1990-11-01',tel:'0661 666 777',email:'o.chennouf@yahoo.fr',inscrit:'2024-03-05'},
+  ];
+  DB.rdvs=[
+    {id:uid(),patientId:p1,medecinId:m1,date:today(),heure:'09:30',motif:'Contrôle de routine',urgence:'Normal',statut:'Confirmé',inscrit:today()},
+    {id:uid(),patientId:p2,medecinId:m2,date:today(),heure:'11:00',motif:'Consultation pédiatrique',urgence:'Normal',statut:'En attente',inscrit:today()},
+  ];
+  DB.consultations=[{id:uid(),patientId:p3,medecinId:m3,date:today(),motif:'Grippe',diagnostic:'Infection virale aiguë.',traitement:'Paracétamol 500mg'}];
+  DB.demandes=[
+    {id:uid(),patientId:null,nom:'Nassima Haddad',tel:'0770 555 111',email:'',medecinId:m1,date:'2026-03-25',motif:'Douleur thoracique',urgence:'Urgent',msg:'Douleurs depuis 3 jours.',statut:'En attente',inscrit:today()},
+    {id:uid(),patientId:null,nom:'Bilal Rahmani',tel:'0550 888 222',email:'',medecinId:'',date:'2026-03-26',motif:'Bilan de santé',urgence:'Normal',msg:'',statut:'En attente',inscrit:today()},
+  ];
+  DB.prescriptions=[{id:uid(),patientId:p1,medecinId:m1,date:today(),motif:'Hypertension',medicaments:'Amlodipine 10mg — 1 comprimé/jour pendant 30 jours\nAspégic 100mg — 1 comprimé/jour',notes:'Contrôle dans 1 mois. Régime sans sel.'}];
+  saveDB();
+}
+
+/* ════ i18n ════ */
+function setLang(lang,btn){
+  LANG=lang;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent.trim().toLowerCase()===lang));
+}
+
+/* ════ AUTH TABS ════ */
+function switchAuthTab(tab,btn){
+  document.querySelectorAll('.auth-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('auth-login').style.display=tab==='login'?'block':'none';
+  document.getElementById('auth-register').style.display=tab==='register'?'block':'none';
+}
+
+/* ════ REGISTER ════ */
+function doRegister(){
+  const nom=document.getElementById('r-nom').value.trim();
+  const tel=document.getElementById('r-tel').value.trim();
+  const email=document.getElementById('r-email').value.trim();
+  const sexe=document.getElementById('r-sexe').value;
+  const naiss=document.getElementById('r-naiss').value;
+  const err=document.getElementById('r-err');
+  err.textContent='';
+  if(!nom||!tel){err.textContent='Nom et téléphone obligatoires.';return;}
+  const exists=DB.patients.find(p=>p.nom.toLowerCase()===nom.toLowerCase()&&p.tel.replace(/\s/g,'')===tel.replace(/\s/g,''));
+  if(exists){err.textContent='Ce compte existe déjà. Utilisez la connexion.';return;}
+  const pat={id:uid(),nom,tel,email,sexe,naissance:naiss,inscrit:today()};
+  DB.patients.push(pat);
+  saveDB();
+  patientSession=pat;
+  startPortal();
+  toast('Compte créé avec succès ! Bienvenue 🎉','success');
+}
+
+/* ════ LOGIN ════ */
+function doLogin(){
+  const nom=document.getElementById('l-nom').value.trim();
+  const tel=document.getElementById('l-tel').value.trim();
+  const err=document.getElementById('l-err');
+  err.textContent='';
+  if(!nom||!tel){err.textContent='Nom et téléphone requis.';return;}
+  const pat=DB.patients.find(p=>p.nom.toLowerCase()===nom.toLowerCase()&&p.tel.replace(/\s/g,'')===tel.replace(/\s/g,''));
+  if(!pat){err.textContent='Compte introuvable. Vérifiez vos informations ou créez un compte.';return;}
+  patientSession=pat;
+  startPortal();
+}
+
+function doLogout(){
+  patientSession=null;
+  document.getElementById('portal').classList.remove('show');
+  document.getElementById('auth-screen').classList.remove('hidden');
+  document.getElementById('l-nom').value='';
+  document.getElementById('l-tel').value='';
+  document.getElementById('l-err').textContent='';
+}
+
+['l-tel'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+});
+
+/* ════ PORTAL ════ */
+function startPortal(){
+  document.getElementById('auth-screen').classList.add('hidden');
+  document.getElementById('portal').classList.add('show');
+  document.getElementById('pp-av').textContent=patientSession.nom[0].toUpperCase();
+  document.getElementById('pp-name').textContent=patientSession.nom;
+  document.getElementById('pp-welcome-name').textContent='Bonjour, '+patientSession.nom.split(' ')[0]+' !';
+  // Pre-fill form
+  document.getElementById('rq-nom').value=patientSession.nom;
+  document.getElementById('rq-tel').value=patientSession.tel||'';
+  document.getElementById('rq-email').value=patientSession.email||'';
+  document.getElementById('rq-naiss').value=patientSession.naissance||'';
+  document.getElementById('rq-date').min=today();
+  // Populate doctors
+  const ms=document.getElementById('rq-medecin');
+  ms.innerHTML=`<option value="">— Indifférent —</option>`+DB.medecins.filter(m=>m.actif).map(m=>`<option value="${m.id}">${san(m.nom)} – ${san(m.spec)}</option>`).join('');
+  // Populate motifs
+  const mot=document.getElementById('rq-motif');
+  mot.innerHTML=`<option value="">—</option>`+MOTIFS.map(m=>`<option>${m}</option>`).join('');
+  // Show new request tab
+  ppTab('new',document.querySelector('.pp-tab.active'));
+}
+
+function ppTab(tab,btn){
+  document.querySelectorAll('.pp-tab').forEach(t=>t.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  document.getElementById('pp-new').style.display=tab==='new'?'block':'none';
+  document.getElementById('pp-mine').style.display=tab==='mine'?'block':'none';
+  if(tab==='mine')renderMyDemandes();
+}
+
+/* ════ SUBMIT DEMANDE ════ */
+function submitDemande(){
+  const date=document.getElementById('rq-date').value;
+  const motif=document.getElementById('rq-motif').value;
+  if(!date||!motif){toast('Date et motif obligatoires.','danger');return;}
+  // Update patient info if changed
+  const pat=DB.patients.find(p=>p.id===patientSession.id);
+  if(pat){
+    const tel=document.getElementById('rq-tel').value.trim();
+    const email=document.getElementById('rq-email').value.trim();
+    const naiss=document.getElementById('rq-naiss').value;
+    if(tel)pat.tel=tel;
+    if(email)pat.email=email;
+    if(naiss)pat.naissance=naiss;
+    patientSession=pat;
+  }
+  DB.demandes.push({
+    id:uid(),
+    patientId:patientSession.id,
+    nom:patientSession.nom,
+    tel:document.getElementById('rq-tel').value||patientSession.tel,
+    email:document.getElementById('rq-email').value,
+    medecinId:document.getElementById('rq-medecin').value,
+    date,
+    motif,
+    urgence:document.getElementById('rq-urgence').value,
+    msg:document.getElementById('rq-msg').value,
+    statut:'En attente',
+    inscrit:today()
+  });
+  saveDB();
+  // Reset form
+  document.getElementById('rq-date').value='';
+  document.getElementById('rq-msg').value='';
+  document.getElementById('rq-medecin').value='';
+  document.getElementById('rq-motif').value='';
+  document.getElementById('rq-urgence').value='Normal';
+  toast('Demande envoyée ! Le médecin vous contactera bientôt.','success');
+  // Switch to my requests
+  const mineTab=document.querySelectorAll('.pp-tab')[1];
+  ppTab('mine',mineTab);
+}
+
+/* ════ MY DEMANDES ════ */
+function renderMyDemandes(){
+  const list=document.getElementById('pp-mine-list');
+  const dems=DB.demandes.filter(d=>d.patientId===patientSession.id).sort((a,b)=>b.inscrit.localeCompare(a.inscrit));
+  if(!dems.length){
+    list.innerHTML=`<div style="text-align:center;padding:60px 20px;color:var(--txt3)">
+      <div style="font-size:48px;margin-bottom:12px;opacity:.4">📋</div>
+      <div style="font-size:15px;font-weight:600;margin-bottom:6px">Aucune demande pour l'instant</div>
+      <div style="font-size:13px">Soumettez votre première demande depuis l'onglet "Nouvelle demande".</div>
+    </div>`;
+    return;
+  }
+  list.innerHTML=dems.map(d=>{
+    const color=d.statut==='Accepté'?'var(--green)':d.statut==='Refusé'?'var(--red)':'var(--gold)';
+    const med=d.medecinId?DB.medecins.find(m=>m.id===d.medecinId):null;
+    const badgeCls=d.statut==='Accepté'?'b-green':d.statut==='Refusé'?'b-red':'b-warn';
+    const badgeIcon=d.statut==='Accepté'?'✅':d.statut==='Refusé'?'❌':'⏳';
+    return`<div class="req-item">
+      <div class="req-status-bar" style="background:${color}"></div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+          <div class="req-motif">${san(d.motif)}</div>
+          <span class="badge ${badgeCls}">${badgeIcon} ${d.statut}</span>
+        </div>
+        <div class="req-meta">
+          📅 Souhaitée le ${fmt(d.date)} &nbsp;·&nbsp; ⚡ ${d.urgence} &nbsp;·&nbsp; 🕐 Envoyée le ${fmt(d.inscrit)}
+          ${med?`<br/>🩺 ${san(med.nom)} – ${san(med.spec)}`:''}
+        </div>
+        ${d.msg?`<div style="font-size:12px;color:var(--txt2);font-style:italic;margin-top:5px">"${san(d.msg)}"</div>`:''}
+        ${d.statut==='Accepté'&&d.noteReponse?`<div class="req-note-ok">✅ ${san(d.noteReponse)}</div>`:''}
+        ${d.statut==='Refusé'&&d.noteReponse?`<div class="req-note-denied">❌ ${san(d.noteReponse)}</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ════ TOAST ════ */
+function toast(msg,type='success'){
+  const el=document.createElement('div');el.className=`t-item ${type}`;
+  const icons={success:'✓',danger:'✕',warn:'⚠',info:'ℹ'};
+  el.innerHTML=`<span style="font-size:16px">${icons[type]||'ℹ'}</span>${msg}`;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(()=>{el.style.cssText='opacity:0;transform:translateX(16px);transition:all .3s';setTimeout(()=>el.remove(),300);},3500);
+}
+
+loadDB();
+</script>
+</body>
+</html>
